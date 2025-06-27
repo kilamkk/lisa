@@ -26,6 +26,7 @@ class AdminHandler:
 
 if __name__ == "__main__":
     for i in range(1, 2):
+        UserHandler(iteration=i)
         AdminHandler(iteration=i)
         time.sleep(2) # Add a small delay between runs
 
