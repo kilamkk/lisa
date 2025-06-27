@@ -1,0 +1,12 @@
+"Product Name","Jan'2018","April'2018","July'2018","October'2018"
+"ABC Mutton",2667.60,4013.10,4836.00,6087.90
+"Crab Meat",1768.41,1978.00,4412.32,1656.00
+"Camembert Pierrot",3182.40,4683.50,9579.50,3060.00
+"Ipoh Coffee",1398.40,4496.50,1196.00,3979.00
+"Hot Pepper Sauce",1347.36,2750.69,1375.62,3899.51
+"Hot Spiced Okra",1509.60,530.40,68.00,850.00
+"Mozzarella di Giovanni",1390.00,4488.20,3027.60,2697.00
+"Sir Rodney's Scones",1462.00,644.00,1733.00,1434.00
+"Steeleye Stout",1310.40,1368.00,1323.00,1273.50
+"Veggie-spread",3202.87,263.40,842.88,2590.10
+"Grand Total","=SUM{(}B2:B11{)}","=SUM{(}C2:C11{)}","=SUM{(}D2:D11{)}","=SUM{(}E2:E11{)}" {ENTER}
