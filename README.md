@@ -1,93 +1,102 @@
-# LISA
+# Windows Automation Agent
 
+This project provides a framework for automating tasks on Windows, such as interacting with applications like Microsoft Word and Excel, and running administrative commands.
 
+## How it Works
 
-## Getting started
+The agent uses a combination of `pywinauto` and `pyautogui` to control the GUI and simulate user input. The main entry point is `handlerswin.py`, which orchestrates the different automation modules.
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
+-   `adminwin`: Handles administrative tasks like running command prompt commands.
+-   `wordwin`: Handles automation of Microsoft Word.
+-   `excelwin`: Handles automation of Microsoft Excel.
 
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
+## Adding a New Custom Process
 
-## Add your files
+For more complex automations, it's best to create a new module for your custom process. This keeps the code organized and easy to maintain.
 
-- [ ] [Create](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#create-a-file) or [upload](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#upload-a-file) files
-- [ ] [Add files using the command line](https://docs.gitlab.com/topics/git/add_files/#add-files-to-a-git-repository) or push an existing Git repository with the following command:
+Here's how to add a new custom process, for example, to launch and interact with Telegram:
 
-```
-cd existing_repo
-git remote add origin https://gitlab.pg.innopolis.university/addonmine/LISA.git
-git branch -M main
-git push -uf origin main
-```
+1.  **Create a new folder** for your custom process. For example, `telegramwin/`.
 
-## Integrate with your tools
+2.  **Create a Python file** inside the new folder (e.g., `telegramwin/telegramwin.py`). Inside this file, create a class for your automation logic.
 
-- [ ] [Set up project integrations](https://gitlab.pg.innopolis.university/addonmine/LISA/-/settings/integrations)
+    ```python
+    # telegramwin/telegramwin.py
+    import pyautogui
+    import time
 
-## Collaborate with your team
+    class TelegramWin:
+        def __init__(self, iteration=1):
+            self.iteration = iteration
+            # Add your automation logic here
+            self.launch_telegram()
 
-- [ ] [Invite team members and collaborators](https://docs.gitlab.com/ee/user/project/members/)
-- [ ] [Create a new merge request](https://docs.gitlab.com/ee/user/project/merge_requests/creating_merge_requests.html)
-- [ ] [Automatically close issues from merge requests](https://docs.gitlab.com/ee/user/project/issues/managing_issues.html#closing-issues-automatically)
-- [ ] [Enable merge request approvals](https://docs.gitlab.com/ee/user/project/merge_requests/approvals/)
-- [ ] [Set auto-merge](https://docs.gitlab.com/user/project/merge_requests/auto_merge/)
+        def launch_telegram(self):
+            pyautogui.press('win')
+            time.sleep(1)
+            pyautogui.typewrite('telegram')
+            time.sleep(1)
+            pyautogui.press('enter')
+            # ... add more interactions here
+    ```
 
-## Test and Deploy
+3.  **Integrate your new module** into `handlerswin.py`. You can add it to an existing handler class (`UserHandler` or `AdminHandler`) or create a new one.
 
-Use the built-in continuous integration in GitLab.
+    -   First, import your new class at the top of `handlerswin.py`:
+        ```python
+        from telegramwin.telegramwin import TelegramWin
+        ```
+    -   Then, instantiate your class within a handler. For example, in `UserHandler`:
+        ```python
+        class UserHandler:
+            def __init__(self, iteration=1):
+                # ... existing code ...
+                # Add your new process
+                TelegramWin(iteration=iteration)
+        ```
 
-- [ ] [Get started with GitLab CI/CD](https://docs.gitlab.com/ee/ci/quick_start/)
-- [ ] [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/ee/user/application_security/sast/)
-- [ ] [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/ee/topics/autodevops/requirements.html)
-- [ ] [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/ee/user/clusters/agent/)
-- [ ] [Set up protected environments](https://docs.gitlab.com/ee/ci/environments/protected_environments.html)
+Now, when the `UserHandler` is initialized, it will also run your Telegram automation.
 
-***
+## Adding New Files
 
-# Editing this README
+### For Word (`wordwin`)
 
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
+To add a new text file that the `wordwin` module can use:
 
-## Suggestions for a good README
+1.  Add your new `.txt` file (e.g., `sample4.txt`) to the `wordwin/` directory.
+2.  Open `wordwin/wordwin.py`.
+3.  Add the name of your new file to the `sample_files` list:
 
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
+    ```python
+    sample_files = ["sample1.txt", "sample2.txt", "sample3.txt", "sample4.txt"]
+    ```
 
-## Name
-Choose a self-explaining name for your project.
+### For Excel (`excelwin`)
 
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
+To add a new CSV file that the `excelwin` module can use:
 
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
+1.  Simply add your new `.csv` file to the `excelwin/` directory.
 
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
+The script automatically detects all `.csv` files in that directory.
 
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
+## Handling Special Characters
 
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
+When sending keyboard input using `pywinauto` or `pyautogui`, some characters have special meanings and need to be handled correctly.
 
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
+### `pywinauto.keyboard.send_keys`
 
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
+The `send_keys` method (used in `wordwin` and `excelwin`) interprets characters like `(`, `)`, `+`, `^`, and `%` as special characters for shortcuts. To type these characters literally, you must wrap them in curly braces `{}`.
 
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
+**Examples:**
 
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
+-   To type `(hello)`, you would use: `send_keys('{(}hello{)}')`
+-   To type `1+1=2`, you would use: `send_keys('1{+}1=2')`
+-   To type a path `C:\Users\(test)`, you would use `send_keys('C:\\Users\\{(}test{)}')`
 
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
+For a full list of special characters and keys, refer to the `pywinauto` documentation.
 
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
+### `pyautogui.typewrite`
 
-## License
-For open source projects, say how it is licensed.
+The `typewrite` function (used in `adminwin`) can type string arguments. It does not have the same special character complexity as `pywinauto`. However, `pyautogui` has a separate `press` function for pressing special keys (e.g., `'enter'`, `'shift'`, `'ctrl'`).
 
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+For more details, refer to the `pyautogui` documentation.
