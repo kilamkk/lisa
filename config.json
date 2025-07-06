@@ -1,0 +1,51 @@
+{
+  "employee_id": 1,
+  "role": "dev",
+  "work_start_time": "09:00:00",
+  "work_end_time": "18:00:00", 
+  "activity_rate": 0.8,
+  "actions": [
+    {
+      "id": 1,
+      "name": "word_automation",
+      "type": "office",
+      "description": "Microsoft Word document automation",
+      "os": "windows"
+    },
+    {
+      "id": 2,
+      "name": "excel_automation", 
+      "type": "office",
+      "description": "Microsoft Excel spreadsheet automation",
+      "os": "windows"
+    },
+    {
+      "id": 3,
+      "name": "admin_commands",
+      "type": "system",
+      "description": "Windows administrative commands",
+      "os": "windows"
+    },
+    {
+      "id": 4,
+      "name": "search_research",
+      "url": "https://duckduckgo.com/",
+      "description": "Browser search automation",
+      "os": "windows"
+    },
+    {
+      "id": 5,
+      "name": "documentation_lookup",
+      "url": "https://docs.microsoft.com/",
+      "description": "Microsoft documentation research",
+      "os": "windows"
+    },
+    {
+      "id": 6,
+      "name": "tech_news",
+      "url": "https://stackoverflow.com/",
+      "description": "Technology research and learning",
+      "os": "windows"
+    }
+  ]
+}

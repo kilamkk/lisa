@@ -72,10 +72,10 @@ class Wordwin:
         send_keys('{ENTER}')
         send_keys('{DOWN}')
         send_keys('{ENTER}')
-        for _ in range(4):
+        for _ in range(3):
             send_keys('{TAB}')
         send_keys('{ENTER}')
         # Close the entire Word application (Alt+F4)
-        send_keys('%{F4}')
+        app.kill()
 
         print("Text typed in new Word document.") 
