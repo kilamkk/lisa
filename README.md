@@ -71,7 +71,8 @@ gitGraph
 ## Quality Assurance  
 
 ### Quality Attribute Scenarios  
-See [quality attribute scenarios](feature/quality-assurance/quality-attribute-scenarios.md)  
+We have documented our quality attribute scenarios based on ISO 25010 standard. 
+See [Quality Attribute Scenarios](docs/quality-assurance/quality-attribute-scenarios.md) for details.
 
 ### Automated Tests  
 **Tools:**  
@@ -81,8 +82,8 @@ See [quality attribute scenarios](feature/quality-assurance/quality-attribute-sc
 - `parameterized`: Data-driven test cases 
 
 **Test Locations:**  
-- Unit: `/tests/unit`  
-- Integration: `/tests/integration`  
+- [Unit tests](https://gitlab.pg.innopolis.university/addonmine/LISA/-/tree/84345c28d3048a64553665cd5b6d7293d19d8038/tests/unit) 
+- [Integration tests](https://gitlab.pg.innopolis.university/addonmine/LISA/-/tree/84345c28d3048a64553665cd5b6d7293d19d8038/tests/integration)
 
 ---
 
