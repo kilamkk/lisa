@@ -1,7 +1,8 @@
+---
 name: User Story
 description: Template for feature requests and user stories
-title: "User Story: [Brief description]"
-labels: ["user story"]
+labels: "user story"
+---
 body:
   - type: markdown
     attributes:
