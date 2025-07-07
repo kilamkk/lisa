@@ -39,7 +39,7 @@ We follow **GitHub Flow** adapted with these rules:
 - Delete branches post-merge  
 
 **Gitgraph:**  
-```memaid
+```mermaid
 gitGraph
    commit id: "Initial"
    branch feature/42-auth
