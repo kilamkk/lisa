@@ -26,8 +26,8 @@ assignees: ''
 - [ ] Self-reviewed my own code
 
 ## Related Issues
-- Closes #{issue_number}
-- Related to #{issue_number}
+- Closes #6 (Real-Time Agent Status)
+- Related to #5 (Heartbeat System)
 
 ## Screenshots/Evidence
 [Attach screenshots or terminal output if applicable]
