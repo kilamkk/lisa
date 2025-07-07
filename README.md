@@ -39,7 +39,6 @@ We follow **GitHub Flow** adapted with these rules:
 - Delete branches post-merge  
 
 **Gitgraph:**  
-```mermaid  
 gitGraph
   commit
   branch feature/42-auth-system
@@ -58,7 +57,6 @@ gitGraph
   commit type: docs
   checkout main
   merge docs/30-readme-update
-```  
 
 ### Secrets Management  
 - Store in `.env` (development) and GitHub Secrets (production)  
