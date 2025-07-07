@@ -5,8 +5,7 @@
 ### Kanban Board  
   https://gitlab.pg.innopolis.university/addonmine/LISA/-/boards
 
-**Column Entry Criteria:**  
-- **Backlog:** All newly created issues from templates  
+**Column Entry Criteria:**   
 - **To Do:** Issues with complete description, assigned labels, and owner  
 - **In Progress:** Branches created, linked to issues, active development  
 - **Review:** PR created, passing CI checks, minimum 1 approval required  
