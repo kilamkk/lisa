@@ -15,9 +15,9 @@ labels: 'technical'
 
 ## Subtasks
 <!-- Begin checklist (minimum 3 required) -->
-- [ ] Subtask 1 (#<subtask_issue>)
-- [ ] Subtask 2
-- [ ] Subtask 3
+- [ ] Make Windows implementation 
+- [ ] Make Linux implementation
+- [ ] Role-specific activities
 <!-- End checklist -->
 
 ### Example
