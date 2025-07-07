@@ -16,7 +16,7 @@ We follow **GitHub Flow** adapted with these rules:
 
 **Issues:**  
 - Created from [issue templates](.github/issue_templates/)  
-- Labeled with `type` (bug/feature/docs), `priority`, and `component`  
+- Labeled with `type` (bug/feature/feature), `priority`, and `component`  
 - Assigned during sprint planning  
 
 **Branches:**  
@@ -25,7 +25,7 @@ We follow **GitHub Flow** adapted with these rules:
 
 **Commits:**  
 - Format: `{type}: {message} (fixes #{issue})`  
-- Types: `feat`, `fix`, `docs`, `refactor`, `test`  
+- Types: `feat`, `fix`, `feature`, `refactor`, `test`  
 
 **Merge Requests:**  
 - Use [MR template](.github/merge_request_template.md)  
@@ -42,23 +42,23 @@ We follow **GitHub Flow** adapted with these rules:
 ```mermaid
 gitGraph
    commit id: "Initial"
-   branch feature/42-auth
-   checkout feature/42-auth
-   commit id: "feat: Add JWT auth (fixes #42)"
+   branch feature/1-create-pseudo-users
+   checkout feature/1-create-pseudo-users
+   commit id: "feat: Add agents for pseudo users (fixes #1)"
    commit id: "test: Auth unit tests"
-   branch hotfix/55-login
-   commit id: "fix: Login timeout"
+   branch feature/23-create-role-action-mappings
+   commit id: "fix: role action mappings timeout"
    checkout main
-   merge hotfix/55-login tag: "v1.0.1"
-   checkout feature/42-auth
+   merge feature/23-create-role-action-mappings tag: "v1.0.1"
+   checkout feature/1-create-pseudo-users
    merge main
    commit id: "chore: Resolve conflicts"
    checkout main
-   merge feature/42-auth type: REVERSE tag: "v1.1.0"
-   branch docs/30-readme
-   commit id: "docs: Update API ref"
+   merge feature/1-create-pseudo-users type: REVERSE tag: "v1.1.0"
+   branch feature/19-windows-implementation
+   commit id: "feature: Update windows agents"
    checkout main
-   merge docs/30-readme
+   merge feature/19-windows-implementation
 ```
 
 ### Secrets Management  
@@ -71,7 +71,7 @@ gitGraph
 ## Quality Assurance  
 
 ### Quality Attribute Scenarios  
-See [quality attribute scenarios](docs/quality-assurance/quality-attribute-scenarios.md)  
+See [quality attribute scenarios](feature/quality-assurance/quality-attribute-scenarios.md)  
 
 ### Automated Tests  
 **Tools:**  
@@ -120,11 +120,11 @@ See [quality attribute scenarios](docs/quality-assurance/quality-attribute-scena
 ## Product
 
 ### New user tests
-Link: https://docs.google.com/document/d/1mSc13xi6vfK1zy7zGwPM-QBwuVAtihx3t2ZJhukWvlI/edit?usp=sharing
+Link: https://feature.google.com/document/d/1mSc13xi6vfK1zy7zGwPM-QBwuVAtihx3t2ZJhukWvlI/edit?usp=sharing
 User tests connected to several ACs of corresponding issues.
 
 ## Old user tests
-Link: https://docs.google.com/document/d/1bixd3EaZ1pJoZBkgvS7feqfqfG_si9Nz0ECZ1LevCpw/edit?usp=sharing
+Link: https://feature.google.com/document/d/1bixd3EaZ1pJoZBkgvS7feqfqfG_si9Nz0ECZ1LevCpw/edit?usp=sharing
 User tests connected to several ACs of corresponding issues.
 
 ## Usage
@@ -169,8 +169,8 @@ Already a pro? Just edit this README.md and make it your own. Want to make it ea
 
 ## Add your files
 
-- [ ] [Create](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#create-a-file) or [upload](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#upload-a-file) files
-- [ ] [Add files using the command line](https://docs.gitlab.com/topics/git/add_files/#add-files-to-a-git-repository) or push an existing Git repository with the following command:
+- [ ] [Create](https://feature.gitlab.com/ee/user/project/repository/web_editor.html#create-a-file) or [upload](https://feature.gitlab.com/ee/user/project/repository/web_editor.html#upload-a-file) files
+- [ ] [Add files using the command line](https://feature.gitlab.com/topics/git/add_files/#add-files-to-a-git-repository) or push an existing Git repository with the following command:
 
 ```
 cd existing_repo
@@ -185,21 +185,21 @@ git push -uf origin main
 
 ## Collaborate with your team
 
-- [ ] [Invite team members and collaborators](https://docs.gitlab.com/ee/user/project/members/)
-- [ ] [Create a new merge request](https://docs.gitlab.com/ee/user/project/merge_requests/creating_merge_requests.html)
-- [ ] [Automatically close issues from merge requests](https://docs.gitlab.com/ee/user/project/issues/managing_issues.html#closing-issues-automatically)
-- [ ] [Enable merge request approvals](https://docs.gitlab.com/ee/user/project/merge_requests/approvals/)
-- [ ] [Set auto-merge](https://docs.gitlab.com/user/project/merge_requests/auto_merge/)
+- [ ] [Invite team members and collaborators](https://feature.gitlab.com/ee/user/project/members/)
+- [ ] [Create a new merge request](https://feature.gitlab.com/ee/user/project/merge_requests/creating_merge_requests.html)
+- [ ] [Automatically close issues from merge requests](https://feature.gitlab.com/ee/user/project/issues/managing_issues.html#closing-issues-automatically)
+- [ ] [Enable merge request approvals](https://feature.gitlab.com/ee/user/project/merge_requests/approvals/)
+- [ ] [Set auto-merge](https://feature.gitlab.com/user/project/merge_requests/auto_merge/)
 
 ## Test and Deploy
 
 Use the built-in continuous integration in GitLab.
 
-- [ ] [Get started with GitLab CI/CD](https://docs.gitlab.com/ee/ci/quick_start/)
-- [ ] [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/ee/user/application_security/sast/)
-- [ ] [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/ee/topics/autodevops/requirements.html)
-- [ ] [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/ee/user/clusters/agent/)
-- [ ] [Set up protected environments](https://docs.gitlab.com/ee/ci/environments/protected_environments.html)
+- [ ] [Get started with GitLab CI/CD](https://feature.gitlab.com/ee/ci/quick_start/)
+- [ ] [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://feature.gitlab.com/ee/user/application_security/sast/)
+- [ ] [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://feature.gitlab.com/ee/topics/autodevops/requirements.html)
+- [ ] [Use pull-based deployments for improved Kubernetes management](https://feature.gitlab.com/ee/user/clusters/agent/)
+- [ ] [Set up protected environments](https://feature.gitlab.com/ee/ci/environments/protected_environments.html)
 
 ***
 
