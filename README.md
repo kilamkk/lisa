@@ -1,13 +1,9 @@
 # LISA
 
-Here's the organized text for your README file that you can copy and paste:
-
----
-
 ## Development
 
 ### Kanban Board  
-  
+  https://gitlab.pg.innopolis.university/addonmine/LISA/-/boards
 
 **Column Entry Criteria:**  
 - **Backlog:** All newly created issues from templates  
