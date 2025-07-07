@@ -130,7 +130,8 @@ Our CI pipeline is configured using GitLab CI/CD with the following workflow fil
   - JDBC  
   - gRPC  
   - SSH  
-**Monitoring coverage** across all critical components  
+
+ **Monitoring coverage** across all critical components  
 
 ## Product
 
