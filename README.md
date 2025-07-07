@@ -1,5 +1,69 @@
 # LISA
 
+## Usage
+
+### Getting started with MVPv2
+
+The MVPv2 web product remains unchanged from MVPv1. Some completed work exists but it is not yet integrated.
+A Windows implementation was demonstrated by a team member in the demo video, but it is not yet part of the main site.
+
+#### Web access
+Through the link https://cyberlisa.vercel.app/
+
+#### Local Run
+
+##### With Django
+
+```bash
+git clone https://github.com/illmilo/cyberlisa.git
+cd cyberlisa
+pip3 install -r requirements.txt
+python3 manage.py runserver
+```
+
+##### With Vercel
+```bash
+git clone https://github.com/illmilo/cyberlisa.git
+cd cyberlisa
+vercel dev
+```
+
+#### Authentication
+
+| Role       | Username          | Password  |
+|------------|-------------------|-----------|
+| Admin      | admin        | securepassword123 |
+| Developer  | ----         | ----  |
+
+## Architecture  
+
+### Static View  
+[Components Diagram](https://gitlab.pg.innopolis.university/addonmine/LISA/-/blob/2e070fab6740471ad1b6b5d9d068aff35839d7d6/docs/architecture/static-view/ComponentDiagram.png)  
+- High cohesion: Modules handle single responsibilities  
+- Loose coupling: Message-based inter-component communication  
+
+### Dynamic View  
+[Sequence Diagram](https://gitlab.pg.innopolis.university/addonmine/LISA/-/blob/2e070fab6740471ad1b6b5d9d068aff35839d7d6/docs/architecture/dynamic-view/SequenceDiagram.png)  
+**Auth Flow Performance:** 320ms ±25ms in production  
+
+### Deployment View  
+[Deployment Diagram](https://gitlab.pg.innopolis.university/addonmine/LISA/-/blob/b9def859b2e8df7b38bd7eb5a81f41b3c4b33ee6/docs/architecture/deployment-view/deployment-diagram.png)  
+ **Key deployment characteristics represented:**  
+
+- Clear separation between:  
+  - User-facing components  
+  - Business logic  
+  - Infrastructure components  
+- Multiple agent nodes showing **horizontal scalability**  
+- Communication protocols:  
+  - HTTPS  
+  - REST API  
+  - JDBC  
+  - gRPC  
+  - SSH  
+
+ **Monitoring coverage** across all critical components  
+
 ## Development
 
 ### Kanban Board  
@@ -106,76 +170,3 @@ Our CI pipeline is configured using GitLab CI/CD with the following workflow fil
 
 [View CI Runs](https://gitlab.pg.innopolis.university/addonmine/LISA/-/pipelines)  
 
----
-
-## Architecture  
-
-### Static View  
-[Components Diagram](https://gitlab.pg.innopolis.university/addonmine/LISA/-/blob/2e070fab6740471ad1b6b5d9d068aff35839d7d6/docs/architecture/static-view/ComponentDiagram.png)  
-- High cohesion: Modules handle single responsibilities  
-- Loose coupling: Message-based inter-component communication  
-
-### Dynamic View  
-[Sequence Diagram](https://gitlab.pg.innopolis.university/addonmine/LISA/-/blob/2e070fab6740471ad1b6b5d9d068aff35839d7d6/docs/architecture/dynamic-view/SequenceDiagram.png)  
-**Auth Flow Performance:** 320ms ±25ms in production  
-
-### Deployment View  
-[Deployment Diagram](https://gitlab.pg.innopolis.university/addonmine/LISA/-/blob/b9def859b2e8df7b38bd7eb5a81f41b3c4b33ee6/docs/architecture/deployment-view/deployment-diagram.png)  
- **Key deployment characteristics represented:**  
-
-- Clear separation between:  
-  - User-facing components  
-  - Business logic  
-  - Infrastructure components  
-- Multiple agent nodes showing **horizontal scalability**  
-- Communication protocols:  
-  - HTTPS  
-  - REST API  
-  - JDBC  
-  - gRPC  
-  - SSH  
-
- **Monitoring coverage** across all critical components  
-
-## Product
-
-### New user tests
-[New user tests](https://docs.google.com/document/d/1mSc13xi6vfK1zy7zGwPM-QBwuVAtihx3t2ZJhukWvlI/edit?usp=sharing) connected to several ACs of corresponding issues.
-
-## Old user tests
-[Old user tests](https://docs.google.com/document/d/1bixd3EaZ1pJoZBkgvS7feqfqfG_si9Nz0ECZ1LevCpw/edit?usp=sharing) connected to several ACs of corresponding issues.
-
-## Usage
-
-### Getting started with MVPv2
-
-The MVPv2 web product remains unchanged from MVPv1. Some completed work exists but it is not yet integrated.
-A Windows implementation was demonstrated by a team member in the demo video, but it is not yet part of the main site.
-
-#### Web access
-Through the link https://cyberlisa.vercel.app/
-
-#### Local Run
-
-##### With Django
-
-```bash
-git clone https://github.com/illmilo/cyberlisa.git
-cd cyberlisa
-pip3 install -r requirements.txt
-python3 manage.py runserver
-```
-
-##### With Vercel
-```bash
-git clone https://github.com/illmilo/cyberlisa.git
-cd cyberlisa
-vercel dev
-```
-
-#### Authentication
-
-| Role       | Username          | Password  |
-|------------|-------------------|-----------|
-| Admin      | admin        | securepassword123 |
-| Developer  | ----         | ----  |
