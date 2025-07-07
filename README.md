@@ -65,9 +65,10 @@ See [quality attribute scenarios](docs/quality-assurance/quality-attribute-scena
 
 ### Automated Tests  
 **Tools:**  
-- `pytest`: Unit & integration tests  
-- `Selenium`: UI tests  
-- `Bandit`: Security scanning  
+- `pytest`: Main test runner with fixture support
+- `unittest`: Built-in Python test framework
+- `coverage.py`: Code coverage measurement
+- `parameterized`: Data-driven test cases 
 
 **Test Locations:**  
 - Unit: `/tests/unit`  
@@ -78,7 +79,7 @@ See [quality attribute scenarios](docs/quality-assurance/quality-attribute-scena
 ## Build and Deployment  
 
 ### Continuous Integration  
-[CI Workflow](.github/workflows/ci.yml)  
+[CI Workflow](https://gitlab.pg.innopolis.university/addonmine/LISA/-/pipelines)  
 
 **Tools:**  
 - `black`: Code formatting  
@@ -93,18 +94,62 @@ See [quality attribute scenarios](docs/quality-assurance/quality-attribute-scena
 ## Architecture  
 
 ### Static View  
-[Components Diagram](docs/architecture/static-view/components.puml)  
+[Components Diagram](https://www.figma.com/board/LrMeW79H6pLHZ46SvtaKYF/Untitled?node-id=0-1&t=y0qxWvebPGwiGLW7-1l)  
 - High cohesion: Modules handle single responsibilities  
 - Loose coupling: Message-based inter-component communication  
 
 ### Dynamic View  
-[Sequence Diagram](docs/architecture/dynamic-view/auth_flow.puml)  
+[Sequence Diagram](https://www.figma.com/board/PZZn1pqeBl3Fu9zVvwt466/Acitvity-3?node-id=0-1&t=I10j4syHnNydNzAy-1)  
 **Auth Flow Performance:** 320ms ±25ms in production  
 
 ### Deployment View  
-[Deployment Diagram](docs/architecture/deployment-view/prod_deployment.puml)  
+[Deployment Diagram]()  
 - Containerized services with Kubernetes  
 - Customer deploys via Helm charts  
+
+## Product
+
+### New user tests
+Link: https://docs.google.com/document/d/1mSc13xi6vfK1zy7zGwPM-QBwuVAtihx3t2ZJhukWvlI/edit?usp=sharing
+User tests connected to several ACs of corresponding issues.
+
+## Old user tests
+Link: https://docs.google.com/document/d/1bixd3EaZ1pJoZBkgvS7feqfqfG_si9Nz0ECZ1LevCpw/edit?usp=sharing
+User tests connected to several ACs of corresponding issues.
+
+## Usage
+
+### Getting started with MVPv2
+
+
+#### Web access
+Through the link https://cyberlisa.vercel.app/
+
+#### Local Run
+
+##### With Django
+
+```bash
+git clone https://github.com/illmilo/cyberlisa.git
+cd cyberlisa
+pip3 install -r requirements.txt
+python3 manage.py runserver
+```
+
+##### With Vercel
+```bash
+git clone https://github.com/illmilo/cyberlisa.git
+cd cyberlisa
+vercel dev
+```
+
+#### Authentication
+
+| Role       | Username          | Password  |
+|------------|-------------------|-----------|
+| Admin      | admin        | securepassword123 |
+| Developer  | ----         | ----  |
+
 
 ## Getting started
 
