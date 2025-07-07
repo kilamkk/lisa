@@ -39,24 +39,27 @@ We follow **GitHub Flow** adapted with these rules:
 - Delete branches post-merge  
 
 **Gitgraph:**  
+```memaid
 gitGraph
-  commit
-  branch feature/42-auth-system
-  checkout feature/42-auth-system
-  commit type: feat
-  commit type: fix
-  branch hotfix/55-login-bug
-  commit type: fix
-  checkout main
-  merge hotfix/55-login-bug
-  checkout feature/42-auth-system
-  commit type: test
-  checkout main
-  merge feature/42-auth-system
-  branch docs/30-readme-update
-  commit type: docs
-  checkout main
-  merge docs/30-readme-update
+   commit id: "Initial"
+   branch feature/42-auth
+   checkout feature/42-auth
+   commit id: "feat: Add JWT auth (fixes #42)"
+   commit id: "test: Auth unit tests"
+   branch hotfix/55-login
+   commit id: "fix: Login timeout"
+   checkout main
+   merge hotfix/55-login tag: "v1.0.1"
+   checkout feature/42-auth
+   merge main
+   commit id: "chore: Resolve conflicts"
+   checkout main
+   merge feature/42-auth type: REVERSE tag: "v1.1.0"
+   branch docs/30-readme
+   commit id: "docs: Update API ref"
+   checkout main
+   merge docs/30-readme
+```
 
 ### Secrets Management  
 - Store in `.env` (development) and GitHub Secrets (production)  
