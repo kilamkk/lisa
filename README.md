@@ -107,18 +107,30 @@ Our CI pipeline is configured using GitLab CI/CD with the following workflow fil
 ## Architecture  
 
 ### Static View  
-[Components Diagram](https://www.figma.com/board/LrMeW79H6pLHZ46SvtaKYF/Untitled?node-id=0-1&t=y0qxWvebPGwiGLW7-1l)  
+[Components Diagram](https://gitlab.pg.innopolis.university/addonmine/LISA/-/blob/2e070fab6740471ad1b6b5d9d068aff35839d7d6/docs/architecture/static-view/ComponentDiagram.png)  
 - High cohesion: Modules handle single responsibilities  
 - Loose coupling: Message-based inter-component communication  
 
 ### Dynamic View  
-[Sequence Diagram](https://www.figma.com/board/PZZn1pqeBl3Fu9zVvwt466/Acitvity-3?node-id=0-1&t=I10j4syHnNydNzAy-1)  
+[Sequence Diagram](https://gitlab.pg.innopolis.university/addonmine/LISA/-/blob/2e070fab6740471ad1b6b5d9d068aff35839d7d6/docs/architecture/dynamic-view/SequenceDiagram.png)  
 **Auth Flow Performance:** 320ms ±25ms in production  
 
 ### Deployment View  
-[Deployment Diagram]()  
-- Containerized services with Kubernetes  
-- Customer deploys via Helm charts  
+[Deployment Diagram](https://gitlab.pg.innopolis.university/addonmine/LISA/-/blob/b9def859b2e8df7b38bd7eb5a81f41b3c4b33ee6/docs/architecture/deployment-view/deployment-diagram.png)  
+ **Key deployment characteristics represented:**  
+
+- Clear separation between:  
+  - User-facing components  
+  - Business logic  
+  - Infrastructure components  
+- Multiple agent nodes showing **horizontal scalability**  
+- Communication protocols:  
+  - HTTPS  
+  - REST API  
+  - JDBC  
+  - gRPC  
+  - SSH  
+**Monitoring coverage** across all critical components  
 
 ## Product
 
