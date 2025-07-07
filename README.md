@@ -15,7 +15,7 @@
 We follow **GitHub Flow** adapted with these rules:  
 
 **Issues:**  
-- Created from [issue templates](.github/ISSUE_TEMPLATE/)  
+- Created from [issue templates](.github/issue_templates/)  
 - Labeled with `type` (bug/feature/docs), `priority`, and `component`  
 - Assigned during sprint planning  
 
@@ -27,8 +27,8 @@ We follow **GitHub Flow** adapted with these rules:
 - Format: `{type}: {message} (fixes #{issue})`  
 - Types: `feat`, `fix`, `docs`, `refactor`, `test`  
 
-**Pull Requests:**  
-- Use [PR template](.github/PULL_REQUEST_TEMPLATE.md)  
+**Merge Requests:**  
+- Use [MR template](.github/merge_request_template.md)  
 - Require:  
   - Passing CI checks  
   - 1+ approvals  
@@ -40,14 +40,24 @@ We follow **GitHub Flow** adapted with these rules:
 
 **Gitgraph:**  
 ```mermaid  
-gitGraph  
-  commit  
-  branch feature/123  
-  checkout feature/123  
-  commit  
-  commit  
-  checkout main  
-  merge feature/123  
+gitGraph
+  commit
+  branch feature/42-auth-system
+  checkout feature/42-auth-system
+  commit type: feat
+  commit type: fix
+  branch hotfix/55-login-bug
+  commit type: fix
+  checkout main
+  merge hotfix/55-login-bug
+  checkout feature/42-auth-system
+  commit type: test
+  checkout main
+  merge feature/42-auth-system
+  branch docs/30-readme-update
+  commit type: docs
+  checkout main
+  merge docs/30-readme-update
 ```  
 
 ### Secrets Management  
