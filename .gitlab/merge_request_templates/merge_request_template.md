@@ -26,7 +26,7 @@ assignees: ''
 - [ ] Self-reviewed my own code
 
 ## Related Issues
-- Closes #6 (Real-Time Agent Status)
+- Related to #6 (Real-Time Agent Status)
 - Related to #5 (Heartbeat System)
 
 ## Screenshots/Evidence
