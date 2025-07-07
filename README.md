@@ -8,8 +8,8 @@
 **Column Entry Criteria:**   
 - **To Do:** Issues with complete description, assigned labels, and owner  
 - **In Progress:** Branches created, linked to issues, active development  
-- **Review:** PR created, passing CI checks, minimum 1 approval required  
-- **Done:** PR merged, issue resolved, branch deleted  
+- **Review:** MR created, passing CI checks, minimum 1 approval required  
+- **Done:** MR merged, issue resolved, branch deleted  
 
 ### Git Workflow  
 We follow **GitHub Flow** adapted with these rules:  
@@ -90,7 +90,9 @@ See [Quality Attribute Scenarios](docs/quality-assurance/quality-attribute-scena
 ## Build and Deployment  
 
 ### Continuous Integration  
-[CI Workflow](https://gitlab.pg.innopolis.university/addonmine/LISA/-/pipelines)  
+Our CI pipeline is configured using GitLab CI/CD with the following workflow files:
+
+[`.gitlab-ci.yml`](/.gitlab-ci.yml) - Main CI/CD configuration file  
 
 **Tools:**  
 - `black`: Code formatting  
@@ -98,7 +100,7 @@ See [Quality Attribute Scenarios](docs/quality-assurance/quality-attribute-scena
 - `pytest`: Test execution  
 - `trivy`: Vulnerability scanning  
 
-[View CI Runs](#)  
+[View CI Runs](https://gitlab.pg.innopolis.university/addonmine/LISA/-/pipelines)  
 
 ---
 
