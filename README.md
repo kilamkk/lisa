@@ -1,6 +1,114 @@
 # LISA
 
+Here's the organized text for your README file that you can copy and paste:
 
+---
+
+## Development
+
+### Kanban Board  
+  
+
+**Column Entry Criteria:**  
+- **Backlog:** All newly created issues from templates  
+- **To Do:** Issues with complete description, assigned labels, and owner  
+- **In Progress:** Branches created, linked to issues, active development  
+- **Review:** PR created, passing CI checks, minimum 1 approval required  
+- **Done:** PR merged, issue resolved, branch deleted  
+
+### Git Workflow  
+We follow **GitHub Flow** adapted with these rules:  
+
+**Issues:**  
+- Created from [issue templates](.github/ISSUE_TEMPLATE/)  
+- Labeled with `type` (bug/feature/docs), `priority`, and `component`  
+- Assigned during sprint planning  
+
+**Branches:**  
+- Naming: `{type}/{issue#}-short-desc` (e.g., `feature/42-auth-system`)  
+- Created from latest `main` branch  
+
+**Commits:**  
+- Format: `{type}: {message} (fixes #{issue})`  
+- Types: `feat`, `fix`, `docs`, `refactor`, `test`  
+
+**Pull Requests:**  
+- Use [PR template](.github/PULL_REQUEST_TEMPLATE.md)  
+- Require:  
+  - Passing CI checks  
+  - 1+ approvals  
+  - Linked issue  
+
+**Merging:**  
+- Squash merge for feature branches  
+- Delete branches post-merge  
+
+**Gitgraph:**  
+```mermaid  
+gitGraph  
+  commit  
+  branch feature/123  
+  checkout feature/123  
+  commit  
+  commit  
+  checkout main  
+  merge feature/123  
+```  
+
+### Secrets Management  
+- Store in `.env` (development) and GitHub Secrets (production)  
+- Never commit secrets to repository  
+- Rotate keys quarterly  
+
+---
+
+## Quality Assurance  
+
+### Quality Attribute Scenarios  
+See [quality attribute scenarios](docs/quality-assurance/quality-attribute-scenarios.md)  
+
+### Automated Tests  
+**Tools:**  
+- `pytest`: Unit & integration tests  
+- `Selenium`: UI tests  
+- `Bandit`: Security scanning  
+
+**Test Locations:**  
+- Unit: `/tests/unit`  
+- Integration: `/tests/integration`  
+
+---
+
+## Build and Deployment  
+
+### Continuous Integration  
+[CI Workflow](.github/workflows/ci.yml)  
+
+**Tools:**  
+- `black`: Code formatting  
+- `mypy`: Static typing  
+- `pytest`: Test execution  
+- `trivy`: Vulnerability scanning  
+
+[View CI Runs](#)  
+
+---
+
+## Architecture  
+
+### Static View  
+[Components Diagram](docs/architecture/static-view/components.puml)  
+- High cohesion: Modules handle single responsibilities  
+- Loose coupling: Message-based inter-component communication  
+
+### Dynamic View  
+[Sequence Diagram](docs/architecture/dynamic-view/auth_flow.puml)  
+**Auth Flow Performance:** 320ms ±25ms in production  
+
+### Deployment View  
+[Deployment Diagram](docs/architecture/deployment-view/prod_deployment.puml)  
+- Containerized services with Kubernetes  
+- Customer deploys via Helm charts  
 
 ## Getting started
 
