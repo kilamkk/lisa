@@ -136,12 +136,10 @@ Our CI pipeline is configured using GitLab CI/CD with the following workflow fil
 ## Product
 
 ### New user tests
-Link: https://feature.google.com/document/d/1mSc13xi6vfK1zy7zGwPM-QBwuVAtihx3t2ZJhukWvlI/edit?usp=sharing
-User tests connected to several ACs of corresponding issues.
+[New user tests](https://docs.google.com/document/d/1mSc13xi6vfK1zy7zGwPM-QBwuVAtihx3t2ZJhukWvlI/edit?usp=sharing) connected to several ACs of corresponding issues.
 
 ## Old user tests
-Link: https://feature.google.com/document/d/1bixd3EaZ1pJoZBkgvS7feqfqfG_si9Nz0ECZ1LevCpw/edit?usp=sharing
-User tests connected to several ACs of corresponding issues.
+[Old user tests](https://docs.google.com/document/d/1bixd3EaZ1pJoZBkgvS7feqfqfG_si9Nz0ECZ1LevCpw/edit?usp=sharing) connected to several ACs of corresponding issues.
 
 ## Usage
 
