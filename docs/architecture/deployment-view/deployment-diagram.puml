@@ -1,3 +1,4 @@
+```plantuml
 @startuml deployment-diagram
 skinparam monochrome true
 skinparam nodesep 50
@@ -54,3 +55,4 @@ legend right
 end legend
 
 @enduml
+```
