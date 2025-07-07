@@ -49,7 +49,7 @@ Based on the [issue #10](https://gitlab.pg.innopolis.university/addonmine/LISA/-
 
 ## New user acceptance tests
 
-### Start/Stop Trainee Agents ([Issue #16](https://gitlab.pg.innopolis.university/addonmine/LISA/-/work_items/16))
+### UAT 1: Start/Stop Trainee Agents ([Issue #16](https://gitlab.pg.innopolis.university/addonmine/LISA/-/work_items/16))
 **User Story:**  
 As a Trainee,  
 I want to restart my agent from the UI when stuck,  
@@ -76,7 +76,7 @@ So that I can resume work without admin help.
 
 ---
 
-### Windows Support for Trainees ([Issue #19](https://gitlab.pg.innopolis.university/addonmine/LISA/-/issues/19))  
+### UAT 2: Windows Support for Trainees ([Issue #19](https://gitlab.pg.innopolis.university/addonmine/LISA/-/issues/19))  
 **User Story:**  
 As a Windows User,  
 I want to run the training agent on my PC,  
