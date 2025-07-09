@@ -29,7 +29,7 @@ chmod 755 "$tempdir"
 
 cp "$BIN" "$tempdir/main.bin"
 cp "$CONFIG" "$tempdir/agent_config.json"
-tree -r "$tempdir"
+
 chmod 755 "$tempdir/main.bin"
 tempbin="$tempdir/main.bin"
 
