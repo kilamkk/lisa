@@ -8,6 +8,7 @@ import sys
 import os
 import json
 from behaviourwin import BehaviourWin
+from handlerswin import cleanup_onedrive_documents
 
 def get_data_file_path(filename):
     """Get the path to data files, handling both development and packaged environments"""
@@ -80,9 +81,13 @@ def agent_worker(config):
         
     except KeyboardInterrupt:
         print("\n⏹️  Agent stopped by user")
+        print("🧹 Performing cleanup...")
+        cleanup_onedrive_documents()
     except Exception as e:
         print(f"\n❌ Agent error: {e}")
         print("💡 Check the configuration and try again")
+        print("🧹 Performing cleanup...")
+        cleanup_onedrive_documents()
 
 def test_mode():
     """Run a quick test of the system without the full loop"""

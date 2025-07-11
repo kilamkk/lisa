@@ -8,6 +8,23 @@ from wordwin.wordwin import Wordwin
 from excelwin.excelwin import Excelwin
 from adminwin.adminwin import AdminWin
 
+# Process management imports
+try:
+    import psutil
+    PSUTIL_AVAILABLE = True
+except ImportError:
+    psutil = None
+    PSUTIL_AVAILABLE = False
+
+# Keyboard automation imports
+try:
+    import pyautogui
+    PYAUTOGUI_AVAILABLE = True
+    pyautogui.FAILSAFE = True  # Enable failsafe (move mouse to top-left corner to stop)
+except ImportError:
+    pyautogui = None
+    PYAUTOGUI_AVAILABLE = False
+
 # Browser automation imports
 try:
     from selenium import webdriver
@@ -26,19 +43,206 @@ except ImportError:
     Keys = None
     SELENIUM_AVAILABLE = False
 
-def safe_run_win(cmd, shell=True):
-    """Windows-equivalent of Linux safe_run function"""
+def safe_run_win(cmd, shell=True, visible_window=True):
+    """Windows-equivalent of Linux safe_run function with visible terminal option"""
     try:
         print(f"[LOG] Running Windows command: {cmd}")
-        if isinstance(cmd, str):
-            result = subprocess.run(cmd, shell=shell, check=True, capture_output=True, text=True)
+        
+        if visible_window:
+            # Open command in a new visible command prompt window
+            if isinstance(cmd, str):
+                # For string commands, open in new CMD window that auto-closes after 15 seconds
+                full_cmd = f'start cmd /k "{cmd} & echo. & echo Command completed. Window will close in 15 seconds... & timeout /t 15 /nobreak >nul & exit"'
+                subprocess.run(full_cmd, shell=True)
+                print(f"[LOG] Command '{cmd}' opened in new terminal window (auto-closes in 15 seconds)")
+            else:
+                # For list commands, join them and open in new CMD window that auto-closes after 15 seconds
+                cmd_str = " ".join(cmd)
+                full_cmd = f'start cmd /k "{cmd_str} & echo. & echo Command completed. Window will close in 15 seconds... & timeout /t 15 /nobreak >nul & exit"'
+                subprocess.run(full_cmd, shell=True)
+                print(f"[LOG] Command '{cmd_str}' opened in new terminal window (auto-closes in 15 seconds)")
         else:
-            result = subprocess.run(cmd, shell=shell, check=True, capture_output=True, text=True)
-        print(f"[LOG] Command completed with code: {result.returncode}")
-        if result.stdout:
-            print(f"[OUTPUT] {result.stdout.strip()}")
+            # Original hidden execution for non-dev commands
+            if isinstance(cmd, str):
+                result = subprocess.run(cmd, shell=shell, check=True, capture_output=True, text=True)
+            else:
+                result = subprocess.run(cmd, shell=shell, check=True, capture_output=True, text=True)
+            print(f"[LOG] Command completed with code: {result.returncode}")
+            if result.stdout:
+                print(f"[OUTPUT] {result.stdout.strip()}")
+                
     except Exception as e:
         print(f"[ERROR] Error executing {cmd}: {e}")
+
+def safe_run_win_hidden(cmd, shell=True):
+    """Run Windows command hidden (for system commands that don't need visibility)"""
+    return safe_run_win(cmd, shell=shell, visible_window=False)
+
+def human_like_command_execution(cmd):
+    """
+    Execute command following human-like pattern:
+    1. Press start
+    2. Type cmd
+    3. Press enter
+    4. Wait a second
+    5. Type the command
+    6. Wait 5 seconds
+    7. Type exit()
+    """
+    if not PYAUTOGUI_AVAILABLE:
+        print("[ERROR] pyautogui not available! Falling back to safe_run_win...")
+        safe_run_win(cmd, visible_window=True)
+        return
+    
+    try:
+        print(f"[HUMAN-CMD] Starting human-like command execution: {cmd}")
+        
+        # Step 1: Press start (Windows key)
+        print("[HUMAN-CMD] Step 1: Pressing Windows key...")
+        pyautogui.press('win')
+        time.sleep(0.5)  # Brief pause for start menu to open
+        
+        # Step 2: Type cmd
+        print("[HUMAN-CMD] Step 2: Typing 'cmd'...")
+        pyautogui.write('cmd')
+        time.sleep(0.3)  # Brief pause for typing
+        
+        # Step 3: Press enter
+        print("[HUMAN-CMD] Step 3: Pressing Enter...")
+        pyautogui.press('enter')
+        
+        # Step 4: Wait a second for command prompt to open
+        print("[HUMAN-CMD] Step 4: Waiting 3 seconds for CMD to open...")
+        time.sleep(3)
+        
+        # Step 5: Type the command
+        print(f"[HUMAN-CMD] Step 5: Typing command '{cmd}'...")
+        pyautogui.write(cmd, interval=0.1)
+        pyautogui.press('enter')
+        
+        # Step 6: Wait 5 seconds to see the output
+        print("[HUMAN-CMD] Step 6: Waiting 5 seconds to view output...")
+        time.sleep(5)
+        
+        # Step 7: Type exit() to close command prompt
+        print("[HUMAN-CMD] Step 7: Typing 'exit()' to close...")
+        pyautogui.write('exit()')
+        pyautogui.press('enter')
+        
+        print(f"[HUMAN-CMD] Human-like command execution completed: {cmd}")
+        
+    except Exception as e:
+        print(f"[ERROR] Human-like command execution failed: {e}")
+        print("[FALLBACK] Using safe_run_win instead...")
+        safe_run_win(cmd, visible_window=True)
+
+def human_like_browser_automation(url):
+    """
+    Execute browser automation following human-like pattern:
+    1. Press start
+    2. Type edge
+    3. Press enter
+    4. Type the website URL manually
+    5. Press enter
+    6. Wait 15 seconds
+    7. Close edge
+    """
+    if not PYAUTOGUI_AVAILABLE:
+        print("[ERROR] pyautogui not available! Falling back to simple browser opening...")
+        simple_browser_open(url)
+        return
+    
+    try:
+        print(f"[HUMAN-BROWSER] Starting human-like browser automation for: {url}")
+        
+        # Step 1: Press start (Windows key)
+        print("[HUMAN-BROWSER] Step 1: Pressing Windows key...")
+        pyautogui.press('win')
+        time.sleep(0.5)  # Brief pause for start menu to open
+        
+        # Step 2: Type edge
+        print("[HUMAN-BROWSER] Step 2: Typing 'edge'...")
+        pyautogui.write('edge', interval=0.1)
+        time.sleep(0.3)  # Brief pause for typing
+        
+        # Step 3: Press enter
+        print("[HUMAN-BROWSER] Step 3: Pressing Enter to open Edge...")
+        pyautogui.press('enter')
+        
+        # Wait for browser to open
+        print("[HUMAN-BROWSER] Waiting 3 seconds for Edge to open...")
+        time.sleep(3)
+        
+        # Step 4: Type the website URL manually
+        print(f"[HUMAN-BROWSER] Step 4: Typing URL '{url}'...")
+        pyautogui.write(url, interval=0.1)
+        
+        # Step 5: Press enter to navigate
+        print("[HUMAN-BROWSER] Step 5: Pressing Enter to navigate...")
+        pyautogui.press('enter')
+        
+        # Step 6: Wait 15 seconds to view the page
+        print("[HUMAN-BROWSER] Step 6: Waiting 15 seconds to view page...")
+        time.sleep(15)
+        
+        # Step 7: Close Edge
+        print("[HUMAN-BROWSER] Step 7: Closing Edge...")
+        pyautogui.hotkey('alt', 'f4')  # Alt+F4 to close window
+        
+        print(f"[HUMAN-BROWSER] Human-like browser automation completed for: {url}")
+        
+    except Exception as e:
+        print(f"[ERROR] Human-like browser automation failed: {e}")
+        print("[FALLBACK] Using simple browser opening instead...")
+        simple_browser_open(url)
+
+def kill_browser_processes(browser_name):
+    """Forcefully kill all browser processes after automation"""
+    try:
+        if PSUTIL_AVAILABLE:
+            # Use psutil for more precise process killing
+            process_names = {
+                'chrome': ['chrome.exe', 'chromedriver.exe'],
+                'firefox': ['firefox.exe', 'geckodriver.exe'], 
+                'edge': ['msedge.exe', 'msedgedriver.exe']
+            }
+            
+            processes_to_kill = process_names.get(browser_name, [])
+            killed_count = 0
+            
+            for proc in psutil.process_iter(['pid', 'name']):
+                try:
+                    if proc.info['name'].lower() in [p.lower() for p in processes_to_kill]:
+                        proc.kill()
+                        killed_count += 1
+                        print(f"[APP.KILL] Killed {proc.info['name']} (PID: {proc.info['pid']})")
+                except (psutil.NoSuchProcess, psutil.AccessDenied, psutil.ZombieProcess):
+                    pass
+            
+            if killed_count > 0:
+                print(f"[APP.KILL] Forcefully terminated {killed_count} {browser_name} processes")
+            else:
+                print(f"[APP.KILL] No {browser_name} processes found to kill")
+        else:
+            # Fallback to Windows taskkill command
+            process_names = {
+                'chrome': 'chrome.exe',
+                'firefox': 'firefox.exe',
+                'edge': 'msedge.exe'
+            }
+            
+            process_name = process_names.get(browser_name)
+            if process_name:
+                safe_run_win_hidden(f'taskkill /f /im {process_name}')
+                print(f"[APP.KILL] Used taskkill to terminate {process_name}")
+                
+    except Exception as e:
+        print(f"[APP.KILL] Error killing {browser_name} processes: {e}")
+        # Final fallback - try taskkill anyway
+        try:
+            safe_run_win_hidden(f'taskkill /f /im {browser_name}.exe')
+        except:
+            pass
 
 def get_available_browser():
     """Detect available browsers on Windows system"""
@@ -147,8 +351,9 @@ def browser_search_automation(url, query):
             search_box.send_keys(Keys.RETURN)
             print(f"[BROWSER] Performed search: '{query}' on {url}")
             
-            # Wait for results
-            time.sleep(random.randrange(3, 8))
+            # Wait for results to load
+            print(f"[BROWSER] Waiting for search results...")
+            time.sleep(5)  # Fixed 5 seconds for search results to load
             
             # Try to click on a search result
             try:
@@ -177,7 +382,8 @@ def browser_search_automation(url, query):
                     if href and href.startswith('http'):
                         print(f"[BROWSER] Clicking on result: {href}")
                         driver.get(href)
-                        time.sleep(random.randrange(5, 15))
+                        print(f"[BROWSER] Viewing page for 15 seconds...")
+                        time.sleep(15)  # Fixed 15 seconds viewing time
                     else:
                         print("[BROWSER] No valid result links found")
                 else:
@@ -187,10 +393,14 @@ def browser_search_automation(url, query):
                 print(f"[WARNING] Could not click search results: {e}")
         else:
             print(f"[BROWSER] No search performed, just opened: {url}")
-            time.sleep(random.randrange(5, 10))
+            print(f"[BROWSER] Viewing page for 15 seconds...")
+            time.sleep(15)  # Fixed 15 seconds viewing time
         
         driver.quit()
-        print(f"[BROWSER] Browser automation completed")
+        print(f"[BROWSER] Browser window closed after 15 seconds")
+        
+        # Force kill all browser processes (app.kill() equivalent)
+        kill_browser_processes(browser_name)
         
     except Exception as e:
         print(f"[ERROR] Browser automation failed: {e}")
@@ -199,18 +409,66 @@ def browser_search_automation(url, query):
                 driver.quit()
             except:
                 pass
+        # Force kill browser processes even on error
+        if 'browser_name' in locals():
+            kill_browser_processes(browser_name)
         # Fallback to simple browser opening
         safe_run_win(f"start {url}")
 
 def simple_browser_open(url):
-    """Simple browser opening using Windows start command"""
+    """Simple browser opening using human-like automation"""
     try:
         if not url.startswith("http://") and not url.startswith("https://"):
             url = "https://" + url
-        safe_run_win(f"start {url}")
-        print(f"[BROWSER] Opened {url} in default browser")
+        print(f"[BROWSER] Redirecting to human-like browser automation for: {url}")
+        human_like_browser_automation(url)
     except Exception as e:
         print(f"[ERROR] Failed to open browser: {e}")
+
+def cleanup_onedrive_documents():
+    r"""
+    Delete all .docx and .xlsx files from C:\Users\[user]\OneDrive\Documents
+    Called after automation is stopped or force stopped
+    """
+    try:
+        import os
+        import glob
+        
+        # Get the current user's OneDrive Documents path
+        user_home = os.path.expanduser("~")
+        onedrive_docs_path = os.path.join(user_home, "OneDrive", "Documents")
+        
+        if not os.path.exists(onedrive_docs_path):
+            print(f"[CLEANUP] OneDrive Documents path not found: {onedrive_docs_path}")
+            return
+        
+        print(f"[CLEANUP] Starting cleanup of OneDrive Documents: {onedrive_docs_path}")
+        
+        # Find all .docx and .xlsx files
+        docx_files = glob.glob(os.path.join(onedrive_docs_path, "*.docx"))
+        xlsx_files = glob.glob(os.path.join(onedrive_docs_path, "*.xlsx"))
+        
+        all_files = docx_files + xlsx_files
+        
+        if not all_files:
+            print("[CLEANUP] No .docx or .xlsx files found to delete")
+            return
+        
+        deleted_count = 0
+        for file_path in all_files:
+            try:
+                os.remove(file_path)
+                filename = os.path.basename(file_path)
+                print(f"[CLEANUP] Deleted: {filename}")
+                deleted_count += 1
+            except OSError as e:
+                filename = os.path.basename(file_path)
+                print(f"[CLEANUP] Failed to delete {filename}: {e}")
+        
+        print(f"[CLEANUP] Cleanup completed. Deleted {deleted_count} files from OneDrive Documents")
+        
+    except Exception as e:
+        print(f"[CLEANUP] Error during OneDrive Documents cleanup: {e}")
 
 class UserHandlerWin:
     """Windows User Handler - Handles office automation and user-level tasks"""
@@ -278,17 +536,8 @@ class UserHandlerWin:
             "https://www.bing.com/"
         ]
         
-        search_queries = [
-            "Windows automation tools",
-            "Microsoft Office automation",
-            "Python selenium tutorial",
-            "Business productivity software",
-            "Office 365 features"
-        ]
-        
         url = random.choice(search_sites)
-        query = random.choice(search_queries)
-        browser_search_automation(url, query)
+        human_like_browser_automation(url)
     
     def _action_to_callable(self, action):
         """Convert config action to callable action object"""
@@ -307,7 +556,7 @@ class UserHandlerWin:
             url = action["url"]
             return {
                 "name": f"browse: {url}",
-                "run": lambda: simple_browser_open(url)
+                "run": lambda: human_like_browser_automation(url)
             }
         
         # Fallback for unknown actions
@@ -331,14 +580,14 @@ class AdminHandlerWin:
         """
         actions = params.get("actions", [])
         
-        # Windows administrative commands
+        # Windows administrative commands (using human-like execution)
         admin_commands = [
-            {"name": "system_info", "run": lambda: safe_run_win("systeminfo")},
-            {"name": "task_list", "run": lambda: safe_run_win("tasklist")},
-            {"name": "network_config", "run": lambda: safe_run_win("ipconfig /all")},
-            {"name": "disk_usage", "run": lambda: safe_run_win("wmic logicaldisk get caption,size,freespace")},
-            {"name": "running_services", "run": lambda: safe_run_win("sc query")},
-            {"name": "network_connections", "run": lambda: safe_run_win("netstat -an")},
+            {"name": "system_info", "run": lambda: human_like_command_execution("systeminfo")},
+            {"name": "task_list", "run": lambda: human_like_command_execution("tasklist")},
+            {"name": "network_config", "run": lambda: human_like_command_execution("ipconfig /all")},
+            {"name": "disk_usage", "run": lambda: human_like_command_execution("wmic logicaldisk get caption,size,freespace")},
+            {"name": "running_services", "run": lambda: human_like_command_execution("sc query")},
+            {"name": "network_connections", "run": lambda: human_like_command_execution("netstat -an")},
             {"name": "admin_automation", "run": lambda: self._run_admin_automation()},
             {"name": "admin_browser_research", "run": lambda: self._run_admin_browser_research()}
         ]
@@ -368,17 +617,8 @@ class AdminHandlerWin:
             "https://www.bing.com/"
         ]
         
-        admin_searches = [
-            "Windows Server administration",
-            "PowerShell automation",
-            "Active Directory management",
-            "Windows security best practices",
-            "System monitoring tools"
-        ]
-        
         url = random.choice(admin_sites)
-        query = random.choice(admin_searches)
-        browser_search_automation(url, query)
+        human_like_browser_automation(url)
     
     def _action_to_callable(self, action):
         """Convert config action to callable action object"""
@@ -389,21 +629,14 @@ class AdminHandlerWin:
             }
         elif "url" in action and action["url"]:
             url = action["url"]
-            admin_searches = [
-                "Windows administration",
-                "System management",
-                "Server configuration",
-                "Network troubleshooting"
-            ]
-            query = random.choice(admin_searches)
             return {
                 "name": f"admin_browse: {url}",
-                "run": lambda: browser_search_automation(url, query)
+                "run": lambda: human_like_browser_automation(url)
             }
         elif action.get("name"):
             return {
                 "name": action.get("name"),
-                "run": lambda: safe_run_win(action.get("name"))
+                "run": lambda: human_like_command_execution(action.get("name"))
             }
         else:
             return {
@@ -426,16 +659,15 @@ class DevHandlerWin:
         """
         actions = params.get("actions", [])
         
-        # Windows development commands
+        # Windows development commands (using human-like execution)
         dev_commands = [
-            {"name": "git_status", "run": lambda: safe_run_win("git status")},
-            {"name": "python_version", "run": lambda: safe_run_win("python --version")},
-            {"name": "node_version", "run": lambda: safe_run_win("node --version")},
-            {"name": "list_directory", "run": lambda: safe_run_win("dir")},
-            {"name": "current_path", "run": lambda: safe_run_win("cd")},
-            {"name": "open_vscode", "run": lambda: safe_run_win("code .")},
-            {"name": "pip_list", "run": lambda: safe_run_win("pip list")},
-            {"name": "docker_ps", "run": lambda: safe_run_win("docker ps")},
+            {"name": "git_status", "run": lambda: human_like_command_execution("git status")},
+            {"name": "python_version", "run": lambda: human_like_command_execution("python --version")},
+            {"name": "node_version", "run": lambda: human_like_command_execution("node --version")},
+            {"name": "list_directory", "run": lambda: human_like_command_execution("dir")},
+            {"name": "current_path", "run": lambda: human_like_command_execution("cd")},
+            {"name": "pip_list", "run": lambda: human_like_command_execution("pip list")},
+            {"name": "docker_ps", "run": lambda: human_like_command_execution("docker ps")},
             {"name": "dev_browser_research", "run": lambda: self._run_dev_browser_research()}
         ]
         
@@ -456,39 +688,21 @@ class DevHandlerWin:
             "https://www.google.com/"
         ]
         
-        dev_searches = [
-            "Python automation selenium",
-            "Windows development tools",
-            "JavaScript frameworks",
-            "API integration best practices",
-            "Docker container deployment",
-            "Git workflow optimization"
-        ]
-        
         url = random.choice(dev_sites)
-        query = random.choice(dev_searches)
-        browser_search_automation(url, query)
+        human_like_browser_automation(url)
     
     def _action_to_callable(self, action):
         """Convert config action to callable action object"""
         if "url" in action and action["url"]:
             url = action["url"]
-            dev_searches = [
-                "Python programming",
-                "Software development",
-                "Web development frameworks",
-                "API documentation",
-                "DevOps automation"
-            ]
-            query = random.choice(dev_searches)
             return {
                 "name": f"dev_browse: {url}",
-                "run": lambda: browser_search_automation(url, query)
+                "run": lambda: human_like_browser_automation(url)
             }
         elif action.get("name"):
             return {
                 "name": action.get("name"),
-                "run": lambda: safe_run_win(action.get("name"))
+                "run": lambda: human_like_command_execution(action.get("name"))
             }
         else:
             return {

@@ -1,6 +1,7 @@
 import time
 import datetime
 import random
+from handlerswin import cleanup_onedrive_documents
 
 class BehaviourWin:
     def __init__(self, config):
@@ -83,9 +84,13 @@ class BehaviourWin:
                     
             except KeyboardInterrupt:
                 print(f"[BEHAVIOUR] Stopping behavior loop...")
+                print("[BEHAVIOUR] Performing cleanup...")
+                cleanup_onedrive_documents()
                 break
             except Exception as e:
                 print(f"[BEHAVIOUR] Error in behavior loop: {e}")
+                print("[BEHAVIOUR] Performing cleanup...")
+                cleanup_onedrive_documents()
                 time.sleep(5)  # Brief pause before continuing
     
     def get_status(self):
