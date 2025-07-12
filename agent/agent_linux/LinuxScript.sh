@@ -1,0 +1,47 @@
+#!/bin/bash
+
+BIN="/home/artemii/LinuxAgent/agent/agent_linux/main.bin"
+CONFIG="/home/artemii/LinuxAgent/agent/agent_linux/agent_config.json"
+USER_ROOT="artemii"
+createUser() {
+	local name="$1"
+	if id -u "$name" &>/dev/null
+	then
+	       	sudo userdel -f -r "$name" &>/dev/null
+	fi
+	sudo useradd -s /usr/sbin/nologin "$name"
+	sudo usermod -aG audio,video,plugdev "$name"
+	
+	echo "$name"
+}
+gnome_injection() {
+	local name="$1"
+	local binary_path="$2"
+	local uid=$(id -u "$USER_ROOT")
+	xhost +SI:localuser:"$name" >/dev/null 2>&1
+	local command="sudo -u '$name' '$binary_path'"
+
+	sudo -u "$USER_ROOT" DBUS_SESSION_BUS_ADDRESS="unix:path=/run/user/$uid/bus" \
+		DISPLAY=:0 \
+		gnome-terminal -- bash -c "$command; exec bash"
+	}
+
+tempdir=$(mktemp -d)
+chmod 755 "$tempdir"
+
+cp "$BIN" "$tempdir/main.bin"
+cp "$CONFIG" "$tempdir/agent_config.json"
+
+chmod 755 "$tempdir/main.bin"
+tempbin="$tempdir/main.bin"
+
+
+namae=$(createUser "test")
+
+sudo setfacl -m u:"$namae":rx /snap/firefox/current/usr/lib/firefox/firefox
+sudo setfacl -m u:"$namae":rx /snap/firefox/current/usr/lib/firefox/geckodriver
+
+
+chmod +x "$tempbin"
+
+gnome_injection "$namae" "$tempbin"

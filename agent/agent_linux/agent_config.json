@@ -14,7 +14,7 @@
     },
     {
       "id": 3,
-      "name": "telegram",
+      "name": "telegram-desktop",
       "url": null,
       "description": "string",
       "os": "linux"
