@@ -42,15 +42,9 @@ tempbin="$tempdir/main.bin"
 
 namae=$(createUser "test")
 
-<<<<<<< HEAD
-sudo setfacl -m u:"$namae":rx /snap/firefox/current/usr/lib/firefox/firefox
-sudo setfacl -m u:"$namae":rx /snap/firefox/current/usr/lib/firefox/geckodriver
-
-=======
 #sudo setfacl -m u:"$namae":rx /snap/firefox/current/usr/lib/firefox/firefox
 #sudo setfacl -m u:"$namae":rx /snap/firefox/current/usr/lib/firefox/geckodriver
 #sudo setfacl -m u:"$namae":rx /snap/bin/telegram-desktop
->>>>>>> 3d2b74e (Ubuntu work with firefox, no tg)
 
 chmod +x "$tempbin"
 
