@@ -8,12 +8,6 @@ createUser() {
 	if id -u "$name" &>/dev/null
 	then
 	       	sudo userdel -f -r "$name" &>/dev/null
-<<<<<<< HEAD
-	fi
-	sudo useradd -s /usr/sbin/nologin "$name"
-	sudo usermod -aG audio,video,plugdev "$name"
-	
-=======
 		sudo sed -i "/^DenyUsers.*\b$name\b/d" /etc/ssh/sshd_config
         	sudo sed -i "/^-:$name:ALL/d" /etc/security/access.conf
 	fi
@@ -22,7 +16,6 @@ createUser() {
 	echo "DenyUsers $name" | sudo tee -a /etc/ssh/sshd_config >/dev/null
     	echo "-:$name:ALL" | sudo tee -a /etc/security/access.conf >/dev/null
     	sudo systemctl reload sshd
->>>>>>> 3d2b74e (Ubuntu work with firefox, no tg)
 	echo "$name"
 }
 gnome_injection() {
