@@ -8,10 +8,21 @@ createUser() {
 	if id -u "$name" &>/dev/null
 	then
 	       	sudo userdel -f -r "$name" &>/dev/null
+<<<<<<< HEAD
 	fi
 	sudo useradd -s /usr/sbin/nologin "$name"
 	sudo usermod -aG audio,video,plugdev "$name"
 	
+=======
+		sudo sed -i "/^DenyUsers.*\b$name\b/d" /etc/ssh/sshd_config
+        	sudo sed -i "/^-:$name:ALL/d" /etc/security/access.conf
+	fi
+	sudo useradd -m -s /bin/bash "$name"
+	sudo usermod -aG audio,video,plugdev "$name"
+	echo "DenyUsers $name" | sudo tee -a /etc/ssh/sshd_config >/dev/null
+    	echo "-:$name:ALL" | sudo tee -a /etc/security/access.conf >/dev/null
+    	sudo systemctl reload sshd
+>>>>>>> 3d2b74e (Ubuntu work with firefox, no tg)
 	echo "$name"
 }
 gnome_injection() {
@@ -38,9 +49,15 @@ tempbin="$tempdir/main.bin"
 
 namae=$(createUser "test")
 
+<<<<<<< HEAD
 sudo setfacl -m u:"$namae":rx /snap/firefox/current/usr/lib/firefox/firefox
 sudo setfacl -m u:"$namae":rx /snap/firefox/current/usr/lib/firefox/geckodriver
 
+=======
+#sudo setfacl -m u:"$namae":rx /snap/firefox/current/usr/lib/firefox/firefox
+#sudo setfacl -m u:"$namae":rx /snap/firefox/current/usr/lib/firefox/geckodriver
+#sudo setfacl -m u:"$namae":rx /snap/bin/telegram-desktop
+>>>>>>> 3d2b74e (Ubuntu work with firefox, no tg)
 
 chmod +x "$tempbin"
 

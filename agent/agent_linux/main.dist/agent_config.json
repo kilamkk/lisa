@@ -14,10 +14,18 @@
     },
     {
       "id": 3,
+<<<<<<< HEAD
       "name": "telegram",
+=======
+      "name": "telegram-desktop",
+>>>>>>> 3d2b74e (Ubuntu work with firefox, no tg)
       "url": null,
       "description": "string",
       "os": "linux"
     }
   ]
+<<<<<<< HEAD
 }
+=======
+}
+>>>>>>> 3d2b74e (Ubuntu work with firefox, no tg)
