@@ -7,10 +7,13 @@ from selenium.webdriver.firefox.service import Service
 from selenium import webdriver
 from selenium.webdriver.common.by import By
 from selenium.webdriver.common.keys import Keys
+<<<<<<< HEAD
 import os
 import tempfile
 import datetime
 import glob
+=======
+>>>>>>> 204557a93253c8336900ce727441b3388a32109d
 
 
 def safe_run(cmd, shell=False):
@@ -33,6 +36,7 @@ def safe_run(cmd, shell=False):
             print(f"[LOG] Команда завершилась с кодом: {result.returncode}")
     except Exception as e:
         print(f"[ERROR] Ошибка при выполнении команды {cmd}: {e}")
+<<<<<<< HEAD
 
 def get_work_dir():
     work_dir = os.path.expanduser("~/LISA_work_files")
@@ -303,6 +307,8 @@ def execute_activity_action(activity_name, action_data=None):
 
 #Utilities
 
+=======
+>>>>>>> 204557a93253c8336900ce727441b3388a32109d
 def firefox_search_on_url(url, query):
     if webdriver is None:
         print("[ERROR] selenium не установлен!")

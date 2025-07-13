@@ -1,6 +1,7 @@
 {
   "employee_id": 1,
   "role": "admin",
+<<<<<<< HEAD
   "work_start_time": "00:00:00",
   "work_end_time": "23:59:00",
   "activity_rate": 1.0,
@@ -8,11 +9,21 @@
     {
       "id": 1,
       "name": "firefox",
+=======
+  "work_start_time": "09:00:00",
+  "work_end_time": "23:59:00",
+  "activity_rate": 0.8,
+  "actions": [
+    {
+      "id": 1,
+      "name": "duckduckgo",
+>>>>>>> 204557a93253c8336900ce727441b3388a32109d
       "url": "duckduckgo.com",
       "description": "Default description",
       "os": "linux"
     },
     {
+<<<<<<< HEAD
       "id": 2,
       "name": "LibreOffice Writer",
       "url": null,
@@ -28,3 +39,21 @@
     }
   ]
 }
+=======
+      "id": 3,
+<<<<<<< HEAD
+      "name": "telegram",
+=======
+      "name": "telegram-desktop",
+>>>>>>> 3d2b74e (Ubuntu work with firefox, no tg)
+      "url": null,
+      "description": "string",
+      "os": "linux"
+    }
+  ]
+<<<<<<< HEAD
+}
+=======
+}
+>>>>>>> 3d2b74e (Ubuntu work with firefox, no tg)
+>>>>>>> 204557a93253c8336900ce727441b3388a32109d

@@ -1,0 +1,48 @@
+@startuml deployment-diagram
+skinparam monochrome true
+skinparam nodesep 50
+skinparam ranksep 50
+
+node "User Device" {
+  [Web Browser] as Browser
+}
+
+node "Web Server" {
+  [Frontend] as Frontend
+  [Backend] as Backend
+}
+
+node "Database Server" {
+  [PostgreSQL] as Database
+}
+
+node "Orchestration Cluster" {
+  [AgentOrchestrator] as Orchestrator
+  [Monitoring Service] as Monitoring
+}
+
+node "Agent Nodes" {
+  [Agent 1] as Agent1
+  [Agent 2] as Agent2
+  [Agent N] as AgentN
+}
+
+Browser --> Frontend : HTTPS
+Frontend --> Backend : REST API
+Backend --> Database : JDBC
+Backend --> Orchestrator : gRPC
+Orchestrator --> Agent1 : SSH
+Orchestrator --> Agent2 : SSH
+Orchestrator --> AgentN : SSH
+Monitoring --> Orchestrator : Health Checks
+Monitoring --> Agent1 : Metrics
+Monitoring --> Agent2 : Metrics
+Monitoring --> AgentN : Metrics
+
+note right of Orchestrator
+  Handles deployment and
+  configuration of agents
+  across multiple nodes
+end note
+
+@enduml
