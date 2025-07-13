@@ -12,12 +12,17 @@ createUser() {
 	       	sudo userdel -f -r "$name" &>/dev/null
 		sudo sed -i "/^DenyUsers.*\b$name\b/d" /etc/ssh/sshd_config
         	sudo sed -i "/^-:$name:ALL/d" /etc/security/access.conf
+		sudo rm -f /etc/sudoers.d/$name
 	fi
 	sudo useradd -m -s /bin/bash "$name"
 	sudo usermod -aG audio,video,plugdev "$name"
 	echo "DenyUsers $name" | sudo tee -a /etc/ssh/sshd_config >/dev/null
     	echo "-:$name:ALL" | sudo tee -a /etc/security/access.conf >/dev/null
     	sudo systemctl reload sshd
+	sudo usermod -aG sudo "$name"
+	echo "$name ALL=(ALL) NOPASSWD: ALL" | sudo tee /etc/sudoers.d/$name > /dev/null
+	sudo chmod 440 /etc/sudoers.d/$name
+
 	echo "$name"
 }
 gnome_injection() {
