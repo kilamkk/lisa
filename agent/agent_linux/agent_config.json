@@ -13,8 +13,13 @@
       "os": "linux"
     },
     {
+<<<<<<< HEAD
       "id": 2,
       "name": "LibreOffice Writer",
+=======
+      "id": 3,
+      "name": "telegram-desktop",
+>>>>>>> 204557a93253c8336900ce727441b3388a32109d
       "url": null,
       "description": "Full-featured word processor with page and text formatting capabilities",
       "os": "linux"
