@@ -3,7 +3,6 @@
 DIR="$(dirname "$0")"
 
 BIN="$DIR/main.bin"
-CONFIG="$DIR/agent_config.json"
 USER_ROOT="artemii"
 createUser() {
 	local name="$1"
@@ -43,17 +42,12 @@ tempdir=$(mktemp -d)
 chmod 755 "$tempdir"
 
 cp "$BIN" "$tempdir/main.bin"
-cp "$CONFIG" "$tempdir/agent_config.json"
 
 chmod 755 "$tempdir/main.bin"
 tempbin="$tempdir/main.bin"
 
 
 namae=$(createUser "test")
-
-#sudo setfacl -m u:"$namae":rx /snap/firefox/current/usr/lib/firefox/firefox
-#sudo setfacl -m u:"$namae":rx /snap/firefox/current/usr/lib/firefox/geckodriver
-#sudo setfacl -m u:"$namae":rx /snap/bin/telegram-desktop
 
 chmod +x "$tempbin"
 
