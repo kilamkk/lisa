@@ -1,6 +1,7 @@
-<img src="logo.png" width="35px" align="right">
-
 # LISA: Realistic User Behavior Simulator
+
+<img src="logo.png" width="100px" align="left">
+
 
 🔗 Live Version: https://cyberlisa.vercel.app  
 📺 Demo Video: https://drive.google.com/file/d/1_zqzv-FIxyTi2Ioalx1Tp621jkOGtqR6/view?usp=sharing
