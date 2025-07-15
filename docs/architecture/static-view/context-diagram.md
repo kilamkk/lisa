@@ -1,39 +1,39 @@
 ```mermaid
 graph TB
-  subgraph External_Users
-    RedTeam[Red Team / Attackers]
-    BlueTeam[Blue Team / Defenders]
-    Trainers[Training Supervisors]
-  end
 
-  subgraph LISA_System
-    WebUI[Web Interface (Django)]
-    MCP[LLM-based MCP Module]
-    AgentManager[Agent Manager]
-    CI[CI/CD (GitLab/Jenkins)]
-    Agents[Simulated Agents]
-    Templates[Activity Templates (YAML/JSON)]
-  end
+%% Stakeholders
+RedTeam[Red Team / Attackers]
+BlueTeam[Blue Team / Defenders]
+Trainers[Training Supervisors]
 
-  subgraph Infrastructure
-    AD[Active Directory / LDAP]
-    SIEM[Monitoring Systems (SIEM/EDR/NTA)]
-    InternalApps[Internal Apps (Mail, Git, Web)]
-  end
+%% System Core
+WebUI[Web Interface (Django)]
+MCP[MCP Module (LLM Assistant)]
+AgentManager[Agent Manager]
+CI[CI/CD Tools]
+Templates[Behavior Templates (YAML/JSON)]
+Agents[Simulated User Agents]
 
-  RedTeam --> WebUI
-  BlueTeam --> WebUI
-  Trainers --> WebUI
+%% External Infrastructure
+AD[Active Directory / LDAP]
+SIEM[Monitoring Tools (SIEM / EDR / NTA)]
+InternalApps[Internal Apps (Mail, Git, Web)]
 
-  WebUI --> AgentManager
-  WebUI --> CI
-  WebUI --> Templates
-  WebUI --> MCP
+%% Relationships
+RedTeam --> WebUI
+BlueTeam --> WebUI
+Trainers --> WebUI
 
-  MCP --> Templates
+WebUI --> AgentManager
+WebUI --> CI
+WebUI --> Templates
+WebUI --> MCP
 
-  AgentManager --> Agents
-  Agents --> InternalApps
-  Agents --> AD
-  Agents --> SIEM
+MCP --> Templates
+
+AgentManager --> Agents
+
+Agents --> AD
+Agents --> InternalApps
+Agents --> SIEM
 ```
