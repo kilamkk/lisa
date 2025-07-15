@@ -43,7 +43,6 @@ POSTGRES_USER: lisoon
 
 | Role       | Username          | Password  |
 |------------|-------------------|-----------|
-| Admin      | admin        | securepassword123 |
 | Developer  | ----         | ----  |
 
 ## Architecture  
