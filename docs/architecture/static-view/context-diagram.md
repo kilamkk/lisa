@@ -1,39 +1,42 @@
 ```mermaid
-graph TB
+flowchart TD
+    %% Stakeholders
+    RedTeam["Red Team / Attackers"]
+    BlueTeam["Blue Team / Defenders"]
+    Trainers["Training Supervisors"]
 
-%% Stakeholders
-RedTeam[Red Team / Attackers]
-BlueTeam[Blue Team / Defenders]
-Trainers[Training Supervisors]
+    %% LISA Core Components
+    WebUI["Web Interface (Django)"]
+    MCP["MCP Module"]
+    AgentManager["Agent Manager"]
+    CI["CI/CD Tools"]
+    Templates["Behavior Templates"]
+    Agents["Simulated User Agents"]
 
-%% System Core
-WebUI[Web Interface (Django)]
-MCP[MCP Module (LLM Assistant)]
-AgentManager[Agent Manager]
-CI[CI/CD Tools]
-Templates[Behavior Templates (YAML/JSON)]
-Agents[Simulated User Agents]
+    %% External Infrastructure
+    AD["Active Directory / LDAP"]
+    SIEM["Monitoring Tools"]
+    InternalApps["Internal Apps"]
 
-%% External Infrastructure
-AD[Active Directory / LDAP]
-SIEM[Monitoring Tools (SIEM / EDR / NTA)]
-InternalApps[Internal Apps (Mail, Git, Web)]
+    %% Flows: Stakeholders → Web UI
+    RedTeam --> WebUI
+    BlueTeam --> WebUI
+    Trainers --> WebUI
 
-%% Relationships
-RedTeam --> WebUI
-BlueTeam --> WebUI
-Trainers --> WebUI
+    %% Web UI → Internal Components
+    WebUI --> AgentManager
+    WebUI --> CI
+    WebUI --> Templates
+    WebUI --> MCP
 
-WebUI --> AgentManager
-WebUI --> CI
-WebUI --> Templates
-WebUI --> MCP
+    %% MCP uses templates
+    MCP --> Templates
 
-MCP --> Templates
+    %% Agent lifecycle
+    AgentManager --> Agents
 
-AgentManager --> Agents
-
-Agents --> AD
-Agents --> InternalApps
-Agents --> SIEM
+    %% Agents interact with infra
+    Agents --> AD
+    Agents --> InternalApps
+    Agents --> SIEM
 ```
