@@ -1,6 +1,6 @@
 # LISA: Living Infrastructure Simulator Agent
 
-<img src="logo.png" width="60px" align="left">
+<img src="logo.png" width="100px" align="left">
 
 LISA - realistic user behavior simulator.
 
