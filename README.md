@@ -1,16 +1,15 @@
 <img src="logo.png" width="35px" align="right">
 
-# LISA
+# LISA: Realistic User Behavior Simulator
+
+🔗 [Live Demo](https://cyberlisa.vercel.app) | 📺 [Demo Video](https://drive.google.com/file/d/1_zqzv-FIxyTi2Ioalx1Tp621jkOGtqR6/view?usp=sharing) | 📜 [Changelog](CHANGELOG.md) | 📄 [MIT License](LICENSE)
 
 ## Usage
 <<<<<<< HEAD
 To run database: 
 =======
 
-### Getting started with MVPv2
-
-The MVPv2 web product remains unchanged from MVPv1. Some completed work exists but it is not yet integrated.
-A Windows implementation was demonstrated by a team member in the demo video, but it is not yet part of the main site.
+### Getting started with MVPv2.5
 
 #### Web access
 Through the link https://cyberlisa.vercel.app/
