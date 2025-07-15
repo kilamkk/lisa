@@ -5,7 +5,7 @@
 LISA - realistic user behavior simulator.
 
 🔗 Live Version: https://cyberlisa.vercel.app  
-📺 Demo Video: https://drive.google.com/file/d/1_zqzv-FIxyTi2Ioalx1Tp621jkOGtqR6/view?usp=sharing
+📺 Demo Video: https://drive.google.com/file/d/1_zqzv-FIxyTi2Ioalx1Tp621jkOGtqR6/view?usp=sharing    
 📦 Changelog: [CHANGELOG.md](CHANGELOG.md)  
 📄 License: [LICENSE](LICENSE)
 
