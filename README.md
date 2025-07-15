@@ -18,20 +18,20 @@ Through the link https://cyberlisa.vercel.app/
 
 ##### With Django
 
-```bash
+
 git clone https://github.com/illmilo/cyberlisa.git
 cd cyberlisa
 pip3 install -r requirements.txt
 python3 manage.py runserver
 >>>>>>> 204557a93253c8336900ce727441b3388a32109d
-```
+
 
 ##### With Vercel
-```bash
+
 git clone https://github.com/illmilo/cyberlisa.git
 cd cyberlisa
 vercel dev
-```
+
 
 <<<<<<< HEAD
 ## Account Details
@@ -112,7 +112,7 @@ We follow **GitHub Flow** adapted with these rules:
 - Delete branches post-merge  
 
 **Gitgraph:**  
-```mermaid
+mermaid
 gitGraph
    commit id: "Initial"
    branch feature/1-create-pseudo-users
@@ -132,7 +132,7 @@ gitGraph
    commit id: "feature: Update windows agents"
    checkout main
    merge feature/19-windows-implementation
-```
+
 
 ### Secrets Management  
 - Store in `.env` (development) and GitHub Secrets (production)  
@@ -194,19 +194,19 @@ ports: "5433:5432"
 
 ### With Django
 
-```bash
+
 git clone https://github.com/illmilo/cyberlisa.git
 cd cyberlisa
 pip3 install -r requirements.txt
 python3 manage.py runserver
-```
+
 
 ### With Vercel
-```bash
+
 git clone https://github.com/illmilo/cyberlisa.git
 cd cyberlisa
 vercel dev
-```
+
 
 ## License
 This project is licensed under MIT License. View [LICENSE](LICENSE) to learn more.
