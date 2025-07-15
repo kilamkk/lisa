@@ -1,7 +1,8 @@
-# LISA: Realistic User Behavior Simulator
+# LISA: Living Infrastructure Simulator Agent
 
 <img src="logo.png" width="60px" align="left">
 
+LISA - realistic user behavior simulator.
 
 🔗 Live Version: https://cyberlisa.vercel.app  
 📺 Demo Video: https://drive.google.com/file/d/1_zqzv-FIxyTi2Ioalx1Tp621jkOGtqR6/view?usp=sharing
