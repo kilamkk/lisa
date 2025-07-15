@@ -24,7 +24,7 @@ LISA - realistic user behavior simulator.
 
 ---
 
-## :framed_picture:Project Context Diagram
+## 🖼️ Project Context Diagram
 
   This diagram outlines the high-level interactions between key stakeholders, the LISA system, and external infrastructure.
 
