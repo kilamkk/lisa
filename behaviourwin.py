@@ -87,7 +87,7 @@ class BehaviourWin:
                         if action_func:
                             action_func(action)
                         
-                        # Execute the action using centralized dispatcher
+                        # Execute the action directly
                         if action and "run" in action:
                             print(f"[BEHAVIOUR] Executing action: {action.get('name', 'unknown')}")
                             action["run"]()
