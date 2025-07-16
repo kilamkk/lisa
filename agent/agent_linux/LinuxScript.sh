@@ -3,9 +3,11 @@
 DIR="$(dirname "$0")"
 
 BIN="$DIR/main.bin"
-USER_ROOT="artemii"
+USER_ROOT="root"
+CONFIG_PATH="$DIR/agent_config.json"
+CONFIG_NAME=$(jq -r '.name' $CONFIG_PATH)
 createUser() {
-	local name="$1"
+	local name=$CONFIG_NAME
 	if id -u "$name" &>/dev/null
 	then
 	       	sudo userdel -f -r "$name" &>/dev/null
@@ -21,23 +23,18 @@ createUser() {
 	sudo usermod -aG sudo "$name"
 	echo "$name ALL=(ALL) NOPASSWD: ALL" | sudo tee /etc/sudoers.d/$name > /dev/null
 	sudo chmod 440 /etc/sudoers.d/$name
-
 	echo "$name"
 }
 gnome_injection() {
-	local name="$1"
-	local binary_path="$2"
+	local name=$CONFIG_NAME
+	local binary_path=$BIN
 	local uid=$(id -u "$USER_ROOT")
 	local dir_home=$(eval echo "~$name")
-
-	xhost +SI:localuser:"$name" >/dev/null 2>&1
+	
 	local command="sudo -u '$name' bash -c 'cd \"$dir_home\" && NO_AT_BRIDGE=1 \"$binary_path\"'"
 
-	sudo -u "$USER_ROOT" DBUS_SESSION_BUS_ADDRESS="unix:path=/run/user/$uid/bus" \
-		DISPLAY=:0 \
-		gnome-terminal -- bash -c "$command; exec bash"
-	}
-
+	sudo -u "$name" bash -c "cd \"$dir_home\" && NO_AT_BRIDGE=1 \"$binary_path\""
+}
 tempdir=$(mktemp -d)
 chmod 755 "$tempdir"
 
@@ -47,8 +44,8 @@ chmod 755 "$tempdir/main.bin"
 tempbin="$tempdir/main.bin"
 
 
-namae=$(createUser "test")
+createUser
 
 chmod +x "$tempbin"
 
-gnome_injection "$namae" "$tempbin"
+gnome_injection
