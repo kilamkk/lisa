@@ -2,6 +2,6 @@
 
 DIR="$(dirname "$0")"
 chmod +x "$DIR/nuitkaScript.sh"
-chmod +x "$DIR/LinuxScript.sh"
+chmod +x "$DIR/deploy.sh"
 
-"$DIR/nuitkaScript.sh" main.py && "$DIR/LinuxScript.sh"
+"$DIR/nuitkaScript.sh" && "$DIR/deploy.sh"

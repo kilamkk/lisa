@@ -2,7 +2,6 @@
 FLAGS=(
 	--standalone
 	--onefile
-	--include-package=selenium
 	--include-data-files=agent_config.json=agent_config.json
 )
 python3 -m nuitka "${FLAGS[@]}" "main.py"
