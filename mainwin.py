@@ -23,7 +23,7 @@ def get_data_file_path(filename):
 
 def load_config():
     """Load the Windows agent configuration"""
-    config_path = get_data_file_path('config.json')
+    config_path = get_data_file_path('agent_config.json')
     try:
         with open(config_path, 'r') as f:
             config = json.load(f)
@@ -31,7 +31,7 @@ def load_config():
         return config
     except FileNotFoundError:
         print(f"❌ Configuration file not found: {config_path}")
-        print("💡 Please ensure config.json exists in the same directory as this script")
+        print("💡 Please ensure agent_config.json exists in the same directory as this script")
         return None
     except json.JSONDecodeError as e:
         print(f"❌ Invalid JSON in configuration file: {e}")
@@ -135,7 +135,7 @@ EXAMPLES:
   python mainwin.py --test   # Run test mode
   
 CONFIGURATION:
-  Edit config.json to customize:
+  Edit agent_config.json to customize:
   - role: "user", "admin", or "dev"
   - work_start_time: "09:00:00" 
   - work_end_time: "18:00:00"
@@ -167,7 +167,7 @@ def main():
     # Normal operation
     config = load_config()
     if not config:
-        print("\n💡 Create a config.json file with your settings to continue")
+        print("\n💡 Create an agent_config.json file with your settings to continue")
         sys.exit(1)
     
     if not validate_config(config):

@@ -1,14 +1,30 @@
 # Windows Automation Agent
 
-This project provides a framework for automating tasks on Windows, such as interacting with applications like Microsoft Word and Excel, running administrative commands, and browsing the web - all using human-like interaction patterns.
+This project provides a comprehensive framework for automating tasks on Windows, including Microsoft Office applications, administrative commands, web browsing, and developer documentation - all using human-like interaction patterns and comprehensive event logging.
 
 ## How it Works
 
-The agent uses a combination of `pywinauto` and `pyautogui` to control the GUI and simulate user input. The main entry point is `handlerswin.py`, which orchestrates the different automation modules.
+The agent uses a combination of `pywinauto`, `pyautogui`, and `selenium` to control the GUI and simulate realistic user input. The system is built around role-based handlers that provide different automation capabilities based on the configured user role.
 
--   `adminwin`: Handles administrative tasks like running command prompt commands.
--   `wordwin`: Handles automation of Microsoft Word.
--   `excelwin`: Handles automation of Microsoft Excel.
+### Core Components
+
+- **`mainwin.py`**: Main entry point and configuration loader
+- **`behaviourwin.py`**: Behavior orchestration and work hour management
+- **`handlerswin.py`**: Role-based automation handlers and classes
+- **`agent_config.json`**: Configuration file for roles, schedules, and actions
+
+### Role-Based Handlers
+
+- **`UserHandlerWin`**: Office automation (Word, Excel) and basic web browsing
+- **`AdminHandlerWin`**: System administration commands and IT tasks
+- **`DevHandlerWin`**: Development commands, code research, and technical documentation
+
+### Automation Classes
+
+- **`Wordwin`**: Microsoft Word document automation
+- **`Excelwin`**: Microsoft Excel spreadsheet automation  
+- **`WordDocumentationWin`**: Technical documentation creation in Word
+- **`AdminWin`**: Administrative command automation
 
 ## Dependencies
 
@@ -18,19 +34,20 @@ The agent uses a combination of `pywinauto` and `pyautogui` to control the GUI a
 - **Python**: 3.8 or later
 - **Microsoft Office**: Word and Excel (Office 365, 2016, 2019, or 2021)
 - **Web Browser**: Microsoft Edge (for browser automation)
+- **Administrator Rights**: Optional (for Security Event Log access)
 
 ### Required Python Packages
 
 Install the required packages using pip:
 
 ```bash
-pip install pywinauto pyautogui selenium psutil aiohttp
+pip install pywinauto pyautogui selenium psutil aiohttp pywin32
 ```
 
-Or install from the main project requirements file:
+Or install from the requirements file:
 
 ```bash
-pip install -r ../../requirements.txt
+pip install -r requirements.txt
 ```
 
 #### Core Dependencies
@@ -40,6 +57,7 @@ pip install -r ../../requirements.txt
 - **`selenium`** - Web browser automation (requires browser drivers)
 - **`psutil`** - Process management and system monitoring
 - **`aiohttp`** - Asynchronous HTTP client for web requests
+- **`pywin32`** - **NEW**: Windows API access for Event Viewer logging
 
 #### Optional Dependencies
 
@@ -58,70 +76,114 @@ pip install -r ../../requirements.txt
 
 2. **Install Python dependencies**:
    ```bash
-   pip install -r ../../requirements.txt
+   pip install -r requirements.txt
    ```
 
-3. **Install pywinauto** (if not included in requirements):
-   ```bash
-   pip install pywinauto
-   ```
-
-4. **Verify Microsoft Office installation**:
+3. **Verify Microsoft Office installation**:
    - Ensure Word and Excel are installed and accessible
    - The agent will automatically detect Office installation paths
 
-5. **Configure the agent**:
+4. **Configure the agent**:
    ```bash
-   cp config.json.example config.json  # If available
-   # Edit config.json with your settings
+   cp agent_config.json.example agent_config.json  # If available
+   # Edit agent_config.json with your settings
    ```
 
-6. **Test the installation**:
+5. **Test the installation**:
    ```bash
    python mainwin.py --test
    ```
 
-### Troubleshooting Dependencies
+## Configuration
 
-#### Common Issues
+The agent uses `agent_config.json` for configuration. Key settings include:
 
-1. **Microsoft Office not found**:
-   - Verify Office installation path in the error message
-   - Update paths in `wordwin.py` and `excelwin.py` if needed
+### Basic Settings
+```json
+{
+  "employee_id": 1,
+  "role": "dev",
+  "work_start_time": "09:00:00",
+  "work_end_time": "23:00:00",
+  "activity_rate": 0.8
+}
+```
 
-2. **pywinauto backend errors**:
-   - Ensure Windows UI Automation is enabled
-   - Try running as administrator for system-level automation
+### Role Options
+- **`"user"`**: Office automation (Word, Excel) and web browsing
+- **`"admin"`**: System administration commands and IT tasks
+- **`"dev"`**: Development commands, research, and documentation
 
-3. **pyautogui failsafe activation**:
-   - Move mouse to top-left corner to stop automation
-   - Disable failsafe with `pyautogui.FAILSAFE = False` (not recommended)
+### Actions Configuration
+```json
+{
+  "actions": [
+    {
+      "id": 1,
+      "name": "word_automation",
+      "type": "office",
+      "description": "Microsoft Word document automation"
+    },
+    {
+      "id": 4,
+      "name": "search_research",
+      "url": "https://duckduckgo.com/",
+      "description": "Browser search automation"
+    }
+  ]
+}
+```
 
-4. **Browser automation failures**:
-   - Ensure Microsoft Edge is installed
-   - Update browser drivers if using Selenium directly
+## Windows Event Viewer Logging
 
-#### Version Compatibility
+**NEW FEATURE**: All automation processes are now logged to Windows Event Viewer for comprehensive monitoring and auditing.
 
-| Component | Minimum Version | Recommended Version |
-|-----------|----------------|-------------------|
-| Python | 3.8 | 3.11+ |
-| pywinauto | 0.6.0 | Latest |
-| pyautogui | 0.9.50 | Latest |
-| selenium | 4.0.0 | Latest |
-| Microsoft Office | 2016 | Office 365 |
-| Windows | 10 | 11 |
+### Event Logging Features
+
+- **Automatic Logging**: Every automation process is logged with start, complete, and error events
+- **Dual Fallback**: Attempts Security log first, falls back to Application log
+- **Process Tracking**: All processes end with "_automation" for easy filtering
+- **Detailed Information**: Includes iteration numbers, commands, URLs, and error details
+
+### Event Log Locations
+
+#### Security Log (Requires Admin Rights)
+- **Location**: Windows Logs → Security
+- **Event ID**: 4688 (Process Creation)
+- **Filter**: Search for "LISA Agent Process"
+
+#### Application Log (Standard Access)
+- **Location**: Windows Logs → Application  
+- **Event IDs**: 1001 (Start), 1002 (Complete), 1003 (Error)
+- **Filter**: Search for "LISA Agent Process"
+
+### Logged Processes
+
+- `word_automation` - Microsoft Word document creation
+- `excel_automation` - Microsoft Excel spreadsheet creation
+- `documentation_automation` - Technical documentation creation
+- `admin_command_automation` - Administrative command execution
+- `command_automation` - Development command execution
+- `browser_automation` - Web browser automation
+
+### Example Log Entries
+```
+LISA Agent Process: word_automation - START - Iteration 1
+LISA Agent Process: word_automation - COMPLETE - Document created successfully
+LISA Agent Process: command_automation - START - Command: git status
+LISA Agent Process: browser_automation - COMPLETE - Browser automation completed successfully: https://stackoverflow.com
+```
 
 ## Human-Like Automation Features
 
-The agent now includes realistic human-like automation patterns that simulate actual user behavior:
+The agent includes realistic human-like automation patterns that simulate actual user behavior:
 
 ### Command Execution
-Commands now follow a realistic pattern:
+Commands follow a realistic pattern:
 1. Press Windows key (start)
 2. Type "cmd"
 3. Press Enter
-4. Wait 1 second for command prompt to open
+4. Wait 3 seconds for command prompt to open
 5. Type the command and press Enter
 6. Wait 5 seconds to view output
 7. Type "exit()" to close
@@ -129,7 +191,7 @@ Commands now follow a realistic pattern:
 ### Browser Automation
 Web browsing follows a human-like process:
 1. Press Windows key (start)
-2. Type "edge" 
+2. Type "edge"
 3. Press Enter
 4. Wait for browser to open
 5. Type the website URL manually
@@ -137,97 +199,155 @@ Web browsing follows a human-like process:
 7. Wait 15 seconds to view the page
 8. Close Edge with Alt+F4
 
-### Testing the Features
-- Run `python test_human_browser.py` to test browser automation
-- All command and browser automation in the behavior system now uses these patterns automatically
+### Office Automation
+- **Word**: Types at human-like speed (90 WPM)
+- **Excel**: Navigates cells with keyboard shortcuts
+- **Documentation**: Creates technical documents with proper formatting
 
-## Adding a New Custom Process
+## Role-Based Automation
 
-For more complex automations, it's best to create a new module for your custom process. This keeps the code organized and easy to maintain.
+### User Role Features
+- Microsoft Word document automation
+- Microsoft Excel spreadsheet automation  
+- Basic web browsing and research
+- Office productivity tasks
 
-Here's how to add a new custom process, for example, to launch and interact with Telegram:
+### Admin Role Features
+- System information commands (`systeminfo`, `tasklist`)
+- Network diagnostics (`ipconfig`, `netstat`)
+- Service management (`sc query`)
+- Administrative web research
+- System monitoring tasks
 
-1.  **Create a new folder** for your custom process. For example, `telegramwin/`.
+### Developer Role Features
+- **Development Commands**: `git status`, `python --version`, `node --version`
+- **Directory Operations**: `dir`, `cd`, `pip list`
+- **Container Management**: `docker ps`
+- **Technical Documentation**: Creates API docs, database schemas, requirements specifications
+- **Research Browsing**: StackOverflow, GitHub, documentation sites
+- **Filtered Actions**: Only dev-appropriate config actions (excludes office/system tasks)
 
-2.  **Create a Python file** inside the new folder (e.g., `telegramwin/telegramwin.py`). Inside this file, create a class for your automation logic.
+## New Documentation Automation
 
-    ```python
-    # telegramwin/telegramwin.py
-    import pyautogui
-    import time
+**NEW FEATURE**: Developers can now create technical documentation automatically.
 
-    class TelegramWin:
-        def __init__(self, iteration=1):
-            self.iteration = iteration
-            # Add your automation logic here
-            self.launch_telegram()
+### Documentation Types
+- **API Documentation**: REST endpoints, authentication, error handling
+- **Database Schema**: Table structures, relationships, indexes
+- **Requirements Specifications**: Functional and non-functional requirements
 
-        def launch_telegram(self):
-            pyautogui.press('win')
-            time.sleep(1)
-            pyautogui.typewrite('telegram')
-            time.sleep(1)
-            pyautogui.press('enter')
-            # ... add more interactions here
-    ```
+### Features
+- Uses realistic technical content
+- Saves with "Documentation" prefix
+- Integrates with role-based filtering
+- Includes proper formatting and structure
 
-3.  **Integrate your new module** into `handlerswin.py`. You can add it to an existing handler class (`UserHandler` or `AdminHandler`) or create a new one.
+## Troubleshooting
 
-    -   First, import your new class at the top of `handlerswin.py`:
-        ```python
-        from telegramwin.telegramwin import TelegramWin
-        ```
-    -   Then, instantiate your class within a handler. For example, in `UserHandler`:
-        ```python
-        class UserHandler:
-            def __init__(self, iteration=1):
-                # ... existing code ...
-                # Add your new process
-                TelegramWin(iteration=iteration)
-        ```
+### Common Issues
 
-Now, when the `UserHandler` is initialized, it will also run your Telegram automation.
+1. **Microsoft Office not found**:
+   - Verify Office installation path in the error message
+   - Update paths in automation classes if needed
 
-## Adding New Files
+2. **Event Log Permission Denied**:
+   - Security log requires administrator rights
+   - Agent automatically falls back to Application log
+   - Run as administrator for full Security log access
 
-### For Word (`wordwin`)
+3. **pywinauto backend errors**:
+   - Ensure Windows UI Automation is enabled
+   - Try running as administrator for system-level automation
 
-To add a new text file that the `wordwin` module can use:
+4. **pyautogui failsafe activation**:
+   - Move mouse to top-left corner to stop automation
+   - Disable failsafe with `pyautogui.FAILSAFE = False` (not recommended)
 
-1.  Add your new `.txt` file (e.g., `sample4.txt`) to the `wordwin/` directory.
-2.  Open `wordwin/wordwin.py`.
-3.  Add the name of your new file to the `sample_files` list:
+5. **Browser automation failures**:
+   - Ensure Microsoft Edge is installed
+   - Update browser drivers if using Selenium directly
 
-    ```python
-    sample_files = ["sample1.txt", "sample2.txt", "sample3.txt", "sample4.txt"]
-    ```
+### Version Compatibility
 
-### For Excel (`excelwin`)
+| Component | Minimum Version | Recommended Version |
+|-----------|----------------|-------------------|
+| Python | 3.8 | 3.11+ |
+| pywinauto | 0.6.0 | Latest |
+| pyautogui | 0.9.50 | Latest |
+| selenium | 4.0.0 | Latest |
+| pywin32 | 306 | Latest |
+| Microsoft Office | 2016 | Office 365 |
+| Windows | 10 | 11 |
 
-To add a new CSV file that the `excelwin` module can use:
+## Running the Agent
 
-1.  Simply add your new `.csv` file to the `excelwin/` directory.
+### Normal Operation
+```bash
+python mainwin.py
+```
 
-The script automatically detects all `.csv` files in that directory.
+### Test Mode
+```bash
+python mainwin.py --test
+```
 
-## Handling Special Characters
+### Help
+```bash
+python mainwin.py --help
+```
 
-When sending keyboard input using `pywinauto` or `pyautogui`, some characters have special meanings and need to be handled correctly.
+## Compilation
 
-### `pywinauto.keyboard.send_keys`
+To compile the agent into a standalone executable:
 
-The `send_keys` method (used in `wordwin` and `excelwin`) interprets characters like `(`, `)`, `+`, `^`, and `%` as special characters for shortcuts. To type these characters literally, you must wrap them in curly braces `{}`.
+```bash
+# PowerShell
+.\compile.ps1 mainwin.py
 
-**Examples:**
+# Command Prompt
+python -m nuitka --onefile --include-data-files=agent_config.json=agent_config.json mainwin.py
+```
 
--   To type `(hello)`, you would use: `send_keys('{(}hello{)}')`
--   To type `1+1=2`, you would use: `send_keys('1{+}1=2')`
--   To type a path `C:\Users\(test)`, you would use `send_keys('C:\\Users\\{(}test{)}')`
+## Security Considerations
 
-For a full list of special characters and keys, refer to the `pywinauto` documentation.
+- Event logging provides comprehensive audit trails
+- Role-based access controls limit automation scope
+- Automatic cleanup of generated Office documents
+- Graceful handling of permission issues
+- Fallback mechanisms for restricted environments
 
-### `pyautogui.typewrite`
+## Adding Custom Processes
 
-The `typewrite` function (used in `adminwin`) can type string arguments. It does not have the same special character complexity as `pywinauto`. However, `pyautogui` has a separate `press` function for pressing special keys (e.g., `'enter'`, `'shift'`, `'ctrl'`).
+For more complex automations, create new modules following the existing pattern:
 
-For more details, refer to the `pyautogui` documentation.
+1. **Create automation class** with proper event logging
+2. **Add to appropriate handler** based on role
+3. **Include in configuration** actions if needed
+4. **Test with different privilege levels**
+
+Example:
+```python
+class CustomAutomation:
+    def __init__(self, iteration=1):
+        log_automation_security_event("custom_automation", "start", f"Iteration {iteration}")
+        try:
+            self.execute_automation()
+            log_automation_security_event("custom_automation", "complete", "Success")
+        except Exception as e:
+            log_automation_security_event("custom_automation", "error", f"Failed: {str(e)}")
+            raise
+```
+
+## Special Characters and Formatting
+
+When working with automation input, be aware of special character handling:
+
+### pywinauto.keyboard.send_keys
+- Characters like `(`, `)`, `+`, `^`, `%` need curly braces: `{(}`, `{+}`
+- For documentation text, use `{ENTER}` for line breaks
+
+### pyautogui.typewrite
+- Generally handles special characters directly
+- Use separate `press()` function for special keys
+
+This ensures proper formatting in both Office applications and command line interfaces.
