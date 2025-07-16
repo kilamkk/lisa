@@ -572,6 +572,147 @@ def cleanup_onedrive_documents():
     except Exception as e:
         print(f"[CLEANUP] Error during OneDrive Documents cleanup: {e}")
 
+
+def execute_activity_action_win(activity_name, action_data=None):
+    """
+    Windows equivalent of Linux execute_activity_action()
+    Centralized activity dispatcher for Windows applications
+    
+    Args:
+        activity_name: Name of the activity to execute
+        action_data: Optional dictionary with action context data
+    """
+    if action_data is None:
+        action_data = {}
+    
+    activity_lower = activity_name.lower()
+    role = action_data.get("role", "user")
+    
+    print(f"[DISPATCHER] Executing activity: {activity_name} (role: {role})")
+    
+    try:
+        # Microsoft Office Applications
+        if "word" in activity_lower or "document" in activity_lower:
+            handle_word_automation(action_data)
+        elif "excel" in activity_lower or "spreadsheet" in activity_lower:
+            handle_excel_automation(action_data)
+        elif "powerpoint" in activity_lower or "presentation" in activity_lower:
+            handle_powerpoint_automation(action_data)
+            
+        # Web Browser
+        elif "browser" in activity_lower or "search" in activity_lower or "url" in activity_lower:
+            handle_browser_automation(action_data)
+            
+        # Administrative Commands
+        elif "admin" in activity_lower or "system" in activity_lower or "command" in activity_lower:
+            handle_admin_command(action_data)
+            
+        # Development Tools
+        elif "git" in activity_lower or "python" in activity_lower or "node" in activity_lower:
+            handle_dev_command(action_data)
+            
+        # Documentation
+        elif "documentation" in activity_lower or "doc" in activity_lower:
+            handle_documentation_automation(action_data)
+            
+        # Fallback - try to execute as command
+        else:
+            print(f"[DISPATCHER] Unknown activity: {activity_name}, attempting as command")
+            handle_generic_command(action_data)
+            
+    except Exception as e:
+        print(f"[DISPATCHER] Error executing activity '{activity_name}': {e}")
+
+
+def handle_word_automation(action_data):
+    """Handle Microsoft Word automation"""
+    try:
+        print("[DISPATCHER] Starting Word automation...")
+        iteration = random.randint(1, 10)
+        
+        # Check if this is documentation-related
+        if "documentation" in action_data.get("name", "").lower():
+            WordDocumentationWin(iteration=iteration)
+        else:
+            Wordwin(iteration=iteration)
+            
+        print("[DISPATCHER] Word automation completed")
+    except Exception as e:
+        print(f"[ERROR] Word automation failed: {e}")
+
+
+def handle_excel_automation(action_data):
+    """Handle Microsoft Excel automation"""
+    try:
+        print("[DISPATCHER] Starting Excel automation...")
+        iteration = random.randint(1, 10)
+        Excelwin(iteration=iteration)
+        print("[DISPATCHER] Excel automation completed")
+    except Exception as e:
+        print(f"[ERROR] Excel automation failed: {e}")
+
+
+def handle_powerpoint_automation(action_data):
+    """Handle Microsoft PowerPoint automation (placeholder)"""
+    print("[DISPATCHER] PowerPoint automation not yet implemented")
+    # Placeholder for future PowerPoint automation
+
+
+def handle_browser_automation(action_data):
+    """Handle web browser automation"""
+    try:
+        url = action_data.get("url", "https://duckduckgo.com/")
+        print(f"[DISPATCHER] Starting browser automation for: {url}")
+        human_like_browser_automation(url)
+        print("[DISPATCHER] Browser automation completed")
+    except Exception as e:
+        print(f"[ERROR] Browser automation failed: {e}")
+
+
+def handle_admin_command(action_data):
+    """Handle administrative command execution"""
+    try:
+        print("[DISPATCHER] Starting admin command automation...")
+        iteration = random.randint(1, 10)
+        AdminWin(iteration=iteration)
+        print("[DISPATCHER] Admin command automation completed")
+    except Exception as e:
+        print(f"[ERROR] Admin command automation failed: {e}")
+
+
+def handle_dev_command(action_data):
+    """Handle development command execution"""
+    try:
+        command = action_data.get("name", "git status")
+        print(f"[DISPATCHER] Executing development command: {command}")
+        human_like_command_execution(command)
+        print("[DISPATCHER] Development command completed")
+    except Exception as e:
+        print(f"[ERROR] Development command failed: {e}")
+
+
+def handle_documentation_automation(action_data):
+    """Handle documentation creation automation"""
+    try:
+        print("[DISPATCHER] Starting documentation automation...")
+        iteration = random.randint(1, 10)
+        WordDocumentationWin(iteration=iteration)
+        print("[DISPATCHER] Documentation automation completed")
+    except Exception as e:
+        print(f"[ERROR] Documentation automation failed: {e}")
+
+
+def handle_generic_command(action_data):
+    """Handle generic command execution"""
+    try:
+        command = action_data.get("name", "echo Unknown command")
+        print(f"[DISPATCHER] Executing generic command: {command}")
+        human_like_command_execution(command)
+        print("[DISPATCHER] Generic command completed")
+    except Exception as e:
+        print(f"[ERROR] Generic command failed: {e}")
+
+
 # =============================================================================
 # EMBEDDED SAMPLE DATA
 # =============================================================================
@@ -1027,30 +1168,25 @@ class UserHandlerWin:
         human_like_browser_automation(url)
     
     def _action_to_callable(self, action):
-        """Convert config action to callable action object"""
-        if action.get("type") == "office":
-            if "word" in action.get("name", "").lower():
-                return {
-                    "name": f"office: {action.get('name', 'word')}",
-                    "run": lambda: self._run_word_automation()
-                }
-            elif "excel" in action.get("name", "").lower():
-                return {
-                    "name": f"office: {action.get('name', 'excel')}",
-                    "run": lambda: self._run_excel_automation()
-                }
-        elif "url" in action and action["url"]:
-            url = action["url"]
-            return {
-                "name": f"browse: {url}",
-                "run": lambda: human_like_browser_automation(url)
+        """Convert config action to callable action object using centralized dispatcher"""
+        if "name" in action and action["name"]:
+            action_data = {
+                "name": action["name"],
+                "url": action.get("url"),
+                "role": "user",
+                "type": action.get("type"),
+                "description": action.get("description")
             }
-        
-        # Fallback for unknown actions
-        return {
-            "name": action.get("name", "unknown_action"),
-            "run": lambda: print(f"[USER] Executed: {action.get('description', 'Unknown action')}")
-        }
+            
+            return {
+                "name": f"execute {action['name']}",
+                "run": lambda: execute_activity_action_win(action["name"], action_data)
+            }
+        else:
+            return {
+                "name": "unknown_action",
+                "run": lambda: print(f"[USER] Unknown action: {action}")
+            }
 
 class AdminHandlerWin:
     """Windows Admin Handler - Handles system administration tasks"""
@@ -1106,27 +1242,24 @@ class AdminHandlerWin:
         human_like_browser_automation(url)
     
     def _action_to_callable(self, action):
-        """Convert config action to callable action object"""
-        if action.get("type") == "system":
-            return {
-                "name": f"system: {action.get('name', 'admin')}",
-                "run": lambda: self._run_admin_automation()
+        """Convert config action to callable action object using centralized dispatcher"""
+        if "name" in action and action["name"]:
+            action_data = {
+                "name": action["name"],
+                "url": action.get("url"),
+                "role": "admin",
+                "type": action.get("type"),
+                "description": action.get("description")
             }
-        elif "url" in action and action["url"]:
-            url = action["url"]
+            
             return {
-                "name": f"admin_browse: {url}",
-                "run": lambda: human_like_browser_automation(url)
-            }
-        elif action.get("name"):
-            return {
-                "name": action.get("name"),
-                "run": lambda: human_like_command_execution(action.get("name"))
+                "name": f"execute {action['name']}",
+                "run": lambda: execute_activity_action_win(action["name"], action_data)
             }
         else:
             return {
                 "name": "unknown_admin_action",
-                "run": lambda: print(f"[ADMIN] Executed: {action.get('description', 'Unknown admin action')}")
+                "run": lambda: print(f"[ADMIN] Unknown action: {action}")
             }
 
 class DevHandlerWin:
@@ -1218,22 +1351,24 @@ class DevHandlerWin:
             print(f"[ERROR] Documentation automation failed: {e}")
     
     def _action_to_callable(self, action):
-        """Convert config action to callable action object"""
-        if "url" in action and action["url"]:
-            url = action["url"]
-            return {
-                "name": f"dev_browse: {url}",
-                "run": lambda: human_like_browser_automation(url)
+        """Convert config action to callable action object using centralized dispatcher"""
+        if "name" in action and action["name"]:
+            action_data = {
+                "name": action["name"],
+                "url": action.get("url"),
+                "role": "dev",
+                "type": action.get("type"),
+                "description": action.get("description")
             }
-        elif action.get("name"):
+            
             return {
-                "name": action.get("name"),
-                "run": lambda: human_like_command_execution(action.get("name"))
+                "name": f"execute {action['name']}",
+                "run": lambda: execute_activity_action_win(action["name"], action_data)
             }
         else:
             return {
                 "name": "unknown_dev_action",
-                "run": lambda: print(f"[DEV] Executed: {action.get('description', 'Unknown dev action')}")
+                "run": lambda: print(f"[DEV] Unknown action: {action}")
             }
 
 # Backwards compatibility aliases

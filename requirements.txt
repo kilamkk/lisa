@@ -19,6 +19,9 @@ pywin32>=306
 # Asynchronous HTTP client for web requests
 aiohttp>=3.12.13
 
+# Synchronous HTTP client for heartbeat system
+requests>=2.31.0
+
 # Optional: Additional browser automation support
 # webdriver-manager>=4.0.0  # Uncomment for automatic driver management
 
