@@ -26,6 +26,26 @@ This enables SIEM, NTA, and EDR tools to detect activity patterns in a controlle
 ## Team memebers
 
 
+Role
+What did during sprint
+Artemii Mashanov
+backend/cybersec
+Support GitLab, work with dropper
+Roman Voronin
+Backend
+Linux agent, work with API
+Maximilian Mifsud Bonici
+Backend
+Windows agent 
+Milena Kuznetsova
+Frontend
+Design and realisation of web product
+Malik Nurullin
+Frontend
+Design of web product, assignment making, presentation making
+
+
+
 ---
 
 ## 🖼️ Project Context Diagram
