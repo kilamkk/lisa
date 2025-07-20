@@ -92,6 +92,10 @@ This diagram outlines the high-level interactions between key stakeholders, the 
 
 ---
 
+## NEW SECTION 1 (WITH CUSTOMER)
+
+## NEW SECTION 2 (WITH CUSTOMER)
+
 ## 🛠️ Installation / Deployment
 
 Setup instructions, configs, and Docker info:  
