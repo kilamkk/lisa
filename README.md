@@ -23,7 +23,7 @@ This enables SIEM, NTA, and EDR tools to detect activity patterns in a controlle
 
 ---
 
-## Team memebers
+## Team members
 
 
 Role
