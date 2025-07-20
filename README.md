@@ -25,6 +25,7 @@ This enables SIEM, NTA, and EDR tools to detect activity patterns in a controlle
 
 ## Team members
 
+Understanding who contributed to the project and in what way is important for transparency, recognition, and future collaboration. This section helps others (and your future selves) know who to contact about different parts of the system and gives credit to each team member's work.
 
 | Name                        | Role              |
 |-----------------------------|-------------------|
@@ -77,7 +78,6 @@ This diagram outlines the high-level interactions between key stakeholders, the 
 - [x] CI/CD pipeline (GitLab + Vercel)  
 - [x] YAML/JSON behavior configuration  
 - [x] Static/Dynamic/Deployment architecture views  
-- [ ] MCP AI-based scenario generation  
 - [ ] Agent behavior debugger and log analyzer  
 - [ ] Central agent dashboard
 
@@ -109,6 +109,15 @@ This diagram outlines the high-level interactions between key stakeholders, the 
 
 ## Technological stack
 
+This section gives a quick overview of the key technologies used across the project. It helps future developers understand the tech stack and where each tool or language was applied.
+
+| Component       | Technologies / Tools Used                                              |
+|----------------|------------------------------------------------------------------------|
+| **Backend**     | Python (FastAPI / Flask), CI/CD with GitLab                           |
+| **Frontend**    | Django, deployed via Vercel                                            |
+| **Agents**      | Python + C++/C# (Windows), Python + Bash (Linux), packaged as .exe/.elf |
+| **Automation Libraries** | PyAutoGUI, pywinauto (Windows); Xlib, xdotool, wmctrl (Linux)     |
+| **Infrastructure** | Docker, PostgreSQL (for storing configurations and agent state)       |
 
 ---
 
