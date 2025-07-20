@@ -23,6 +23,11 @@ This enables SIEM, NTA, and EDR tools to detect activity patterns in a controlle
 
 ---
 
+## Team memebers
+
+
+---
+
 ## 🖼️ Project Context Diagram
 
 This diagram outlines the high-level interactions between key stakeholders, the LISA system, and external infrastructure.
@@ -92,9 +97,10 @@ This diagram outlines the high-level interactions between key stakeholders, the 
 
 ---
 
-## NEW SECTION 1 (WITH CUSTOMER)
+## Technological stack
 
-## NEW SECTION 2 (WITH CUSTOMER)
+
+---
 
 ## 🛠️ Installation / Deployment
 
